@@ -1,0 +1,148 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\badoules_boutique\\frmdemarrage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|solutionrelative:badoules_boutique\\frmdemarrage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\badoules_boutique\\frmdemarrage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|solutionrelative:badoules_boutique\\frmdemarrage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|p:\\albert o\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\badoules_boutique\\frmconnexion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|solutionrelative:badoules_boutique\\frmconnexion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\badoules_boutique\\frmconnexion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|solutionrelative:badoules_boutique\\frmconnexion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\badoules_boutique\\frminscription.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|solutionrelative:badoules_boutique\\frminscription.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\badoules_boutique\\frminscription.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|solutionrelative:badoules_boutique\\frminscription.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{61E7FEA8-CC10-4373-8D88-1A02BC1D0A98}|GestionBD\\GestionBD.csproj|P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\gestionbd\\gestionutilisateurs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{61E7FEA8-CC10-4373-8D88-1A02BC1D0A98}|GestionBD\\GestionBD.csproj|solutionrelative:gestionbd\\gestionutilisateurs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\badoules_boutique\\gestioninterface.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|solutionrelative:badoules_boutique\\gestioninterface.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "FrmInscription.cs",
+              "DocumentMoniker": "P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\badoules_boutique\\FrmInscription.cs",
+              "RelativeDocumentMoniker": "badoules_boutique\\FrmInscription.cs",
+              "ToolTip": "P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\badoules_boutique\\FrmInscription.cs",
+              "RelativeToolTip": "badoules_boutique\\FrmInscription.cs",
+              "ViewState": "AgIAACUAAAAAAAAAAAAcwBYAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-14T07:56:46.745Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "FrmInscription.cs [Design]",
+              "DocumentMoniker": "P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\badoules_boutique\\FrmInscription.cs",
+              "RelativeDocumentMoniker": "badoules_boutique\\FrmInscription.cs",
+              "ToolTip": "P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\badoules_boutique\\FrmInscription.cs [Design]",
+              "RelativeToolTip": "badoules_boutique\\FrmInscription.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-14T07:56:14.122Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "GestionUtilisateurs.cs",
+              "DocumentMoniker": "P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\GestionBD\\GestionUtilisateurs.cs",
+              "RelativeDocumentMoniker": "GestionBD\\GestionUtilisateurs.cs",
+              "ToolTip": "P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\GestionBD\\GestionUtilisateurs.cs",
+              "RelativeToolTip": "GestionBD\\GestionUtilisateurs.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAgwBYAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-09T14:49:51.335Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "GestionInterface.cs",
+              "DocumentMoniker": "P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\badoules_boutique\\GestionInterface.cs",
+              "RelativeDocumentMoniker": "badoules_boutique\\GestionInterface.cs",
+              "ToolTip": "P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\badoules_boutique\\GestionInterface.cs",
+              "RelativeToolTip": "badoules_boutique\\GestionInterface.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADMAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-07T14:43:53.765Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FrmDemarrage.cs [Design]",
+              "DocumentMoniker": "P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\badoules_boutique\\FrmDemarrage.cs",
+              "RelativeDocumentMoniker": "badoules_boutique\\FrmDemarrage.cs",
+              "ToolTip": "P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\badoules_boutique\\FrmDemarrage.cs [Design]*",
+              "RelativeToolTip": "badoules_boutique\\FrmDemarrage.cs [Design]*",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-09T14:41:13.779Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "FrmDemarrage.cs",
+              "DocumentMoniker": "P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\badoules_boutique\\FrmDemarrage.cs",
+              "RelativeDocumentMoniker": "badoules_boutique\\FrmDemarrage.cs",
+              "ToolTip": "P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\badoules_boutique\\FrmDemarrage.cs*",
+              "RelativeToolTip": "badoules_boutique\\FrmDemarrage.cs*",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAwwDwAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-09T14:36:43.919Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FrmConnexion.cs",
+              "DocumentMoniker": "P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\badoules_boutique\\FrmConnexion.cs",
+              "RelativeDocumentMoniker": "badoules_boutique\\FrmConnexion.cs",
+              "ToolTip": "P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\badoules_boutique\\FrmConnexion.cs",
+              "RelativeToolTip": "badoules_boutique\\FrmConnexion.cs",
+              "ViewState": "AgIAADcAAAAAAAAAAADwv14AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-09T14:32:07.433Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "FrmConnexion.cs [Design]",
+              "DocumentMoniker": "P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\badoules_boutique\\FrmConnexion.cs",
+              "RelativeDocumentMoniker": "badoules_boutique\\FrmConnexion.cs",
+              "ToolTip": "P:\\ALBERT O\\informatique_cybers\u00E9curit\u00E9\\badoules_boutique\\badoules_boutique\\FrmConnexion.cs [Design]",
+              "RelativeToolTip": "badoules_boutique\\FrmConnexion.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-09T14:24:07.269Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
