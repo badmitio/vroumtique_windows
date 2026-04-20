@@ -78,3 +78,44 @@ P:\ALBERT O\informatique_cybersécurité\badoules_boutique\badoules_boutique\obj
 P:\ALBERT O\informatique_cybersécurité\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.FrmConnexion.resources
 P:\ALBERT O\informatique_cybersécurité\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.Test.resources
 P:\ALBERT O\informatique_cybersécurité\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.FrmInscription.resources
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\badoules_boutique.exe.config
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\badoules_boutique.exe
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\badoules_boutique.pdb
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\GestionBD.dll
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\MySqlConnector.dll
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\System.Threading.Tasks.Extensions.dll
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\System.Memory.dll
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\System.Diagnostics.DiagnosticSource.dll
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\System.Buffers.dll
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\System.Numerics.Vectors.dll
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\GestionBD.pdb
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\GestionBD.dll.config
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\MySqlConnector.xml
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\System.Threading.Tasks.Extensions.xml
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\Microsoft.Extensions.Logging.Abstractions.xml
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\System.Memory.xml
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\System.Diagnostics.DiagnosticSource.xml
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\System.Buffers.xml
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\Microsoft.Extensions.DependencyInjection.Abstractions.xml
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\System.Numerics.Vectors.xml
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.csproj.AssemblyReference.cache
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.exe.config
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.FrmConnexion.resources
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.Test.resources
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.FrmInscription.resources
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.FrmListeCategories.resources
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.FrmListeClients.resources
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.FrmListeFournisseurs.resources
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.FrmListeProduits.resources
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.Properties.Resources.resources
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.csproj.GenerateResource.cache
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.csproj.CoreCompileInputs.cache
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules.04D9634B.Up2Date
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.exe
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.pdb
