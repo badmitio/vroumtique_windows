@@ -119,3 +119,5 @@ C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\
 C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules.04D9634B.Up2Date
 C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.exe
 C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.pdb
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.FrmCommande.resources
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.FrmListeEcurie.resources

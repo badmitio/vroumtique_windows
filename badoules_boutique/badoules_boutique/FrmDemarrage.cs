@@ -60,5 +60,19 @@ namespace badoules_boutique
             frmConnexion.Show();
             frmConnexion.MdiParent = this;
         }
+
+        private void teste_Click(object sender, EventArgs e)
+        {
+            Form frmCommande = new FrmCommande();
+            frmCommande.Show();
+            frmCommande.MdiParent = this;
+        }
+
+        private void Ecurie_Click(object sender, EventArgs e)
+        {
+            Form frmEcurie = new FrmListeEcurie();
+            frmEcurie.Show();
+            frmEcurie.MdiParent = this;
+        }
     }
 }

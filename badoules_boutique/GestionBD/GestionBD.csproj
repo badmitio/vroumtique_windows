@@ -73,9 +73,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="GestionEcuries.cs" />
     <Compile Include="GestionCategorie.cs" />
     <Compile Include="GestionBoutique.cs" />
     <Compile Include="GestionClients.cs" />
+    <Compile Include="GestionCommandes.cs" />
     <Compile Include="GestionFournisseur.cs" />
     <Compile Include="GestionProduits.cs" />
     <Compile Include="GestionUtilisateurs.cs" />

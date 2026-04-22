@@ -33,6 +33,7 @@
             this.Client = new System.Windows.Forms.ToolStripMenuItem();
             this.Categorie = new System.Windows.Forms.ToolStripMenuItem();
             this.Fournisseur = new System.Windows.Forms.ToolStripMenuItem();
+            this.Ecurie = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip2 = new System.Windows.Forms.MenuStrip();
             this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.connexion = new System.Windows.Forms.ToolStripMenuItem();
@@ -48,11 +49,12 @@
             this.Produit,
             this.Client,
             this.Categorie,
-            this.Fournisseur});
+            this.Fournisseur,
+            this.Ecurie});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
             this.menuStrip1.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
-            this.menuStrip1.Size = new System.Drawing.Size(1203, 24);
+            this.menuStrip1.Size = new System.Drawing.Size(1204, 24);
             this.menuStrip1.TabIndex = 0;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -84,6 +86,13 @@
             this.Fournisseur.Text = "Fournisseur";
             this.Fournisseur.Click += new System.EventHandler(this.Fournisseur_Click);
             // 
+            // Ecurie
+            // 
+            this.Ecurie.Name = "Ecurie";
+            this.Ecurie.Size = new System.Drawing.Size(51, 20);
+            this.Ecurie.Text = "Ecurie";
+            this.Ecurie.Click += new System.EventHandler(this.Ecurie_Click);
+            // 
             // menuStrip2
             // 
             this.menuStrip2.BackColor = System.Drawing.Color.Transparent;
@@ -93,30 +102,31 @@
             this.toolStripMenuItem1,
             this.connexion,
             this.teste});
-            this.menuStrip2.Location = new System.Drawing.Point(1203, 0);
+            this.menuStrip2.Location = new System.Drawing.Point(1204, 0);
             this.menuStrip2.Name = "menuStrip2";
-            this.menuStrip2.Size = new System.Drawing.Size(81, 411);
+            this.menuStrip2.Size = new System.Drawing.Size(80, 411);
             this.menuStrip2.TabIndex = 2;
             this.menuStrip2.Text = "menuStrip2";
             // 
             // toolStripMenuItem1
             // 
             this.toolStripMenuItem1.Name = "toolStripMenuItem1";
-            this.toolStripMenuItem1.Size = new System.Drawing.Size(68, 4);
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(67, 4);
             // 
             // connexion
             // 
             this.connexion.Name = "connexion";
-            this.connexion.Size = new System.Drawing.Size(68, 19);
+            this.connexion.Size = new System.Drawing.Size(67, 19);
             this.connexion.Text = "connexion";
             this.connexion.Click += new System.EventHandler(this.connexion_Click);
             // 
             // teste
             // 
             this.teste.Name = "teste";
-            this.teste.Size = new System.Drawing.Size(68, 19);
-            this.teste.Text = "test";
+            this.teste.Size = new System.Drawing.Size(73, 19);
+            this.teste.Text = "commande";
             this.teste.Visible = false;
+            this.teste.Click += new System.EventHandler(this.teste_Click);
             // 
             // Test
             // 
@@ -152,5 +162,6 @@
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem connexion;
         private System.Windows.Forms.ToolStripMenuItem teste;
+        private System.Windows.Forms.ToolStripMenuItem Ecurie;
     }
 }
