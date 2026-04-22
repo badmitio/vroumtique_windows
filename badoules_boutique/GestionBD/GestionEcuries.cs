@@ -54,7 +54,7 @@ namespace GestionBD.MySQL
         /// <param name="email">Email du client</param>
         public static void ajouter(string nom, string logo)
         {
-            GestionBoutique.executerRequeteAction("INSERT INTO ecurie VALUES ('" + nom + "', '" + logo + "')");
+            GestionBoutique.executerRequeteAction("INSERT INTO ecurie (nom, logo) VALUES ('" + nom + "', '" + logo + "');");
         }
 
         /// <summary>
@@ -70,7 +70,7 @@ namespace GestionBD.MySQL
         /// <param name="email">Email du client à modifier</param>
         public static void modifier(int id, string nom, string logo)
         {
-            GestionBoutique.executerRequeteAction("UPDATE ecurie SET nom = '" + nom + "' , set logo = '" + logo + "' WHERE id = " + id);
+            GestionBoutique.executerRequeteAction("UPDATE ecurie SET nom = '" + nom + "' , logo = '" + logo + "' WHERE id = " + id + ";");
         }
 
         /// <summary>
