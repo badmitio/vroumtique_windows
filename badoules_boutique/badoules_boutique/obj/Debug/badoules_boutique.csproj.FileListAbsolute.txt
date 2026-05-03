@@ -107,7 +107,6 @@ C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\bin\
 C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.csproj.AssemblyReference.cache
 C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.exe.config
 C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.FrmConnexion.resources
-C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.Test.resources
 C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.FrmInscription.resources
 C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.FrmListeCategories.resources
 C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.FrmListeClients.resources
@@ -121,3 +120,4 @@ C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\
 C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.pdb
 C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.FrmCommande.resources
 C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.FrmListeEcurie.resources
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.FrmDemarrage.resources

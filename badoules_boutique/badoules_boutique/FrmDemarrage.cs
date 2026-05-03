@@ -7,23 +7,25 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace badoules_boutique
 {
-    public partial class Test : Form
+    public partial class FrmDemarrage : Form
     {
-        public Test()
+        public FrmDemarrage()
         {
             InitializeComponent();
         }
-
 
         public void EstConnecter(bool estAdmin)
         {
             // Toujours visibles après connexion (admin ou non)
 
             // Réservé à l'admin uniquement
-            teste.Visible = estAdmin;
+            Commande.Visible = estAdmin;
+            admin.Visible = estAdmin;
+
         }
 
         private void client_Click(object sender, EventArgs e)
@@ -61,7 +63,7 @@ namespace badoules_boutique
             frmConnexion.MdiParent = this;
         }
 
-        private void teste_Click(object sender, EventArgs e)
+        private void Commande_Click(object sender, EventArgs e)
         {
             Form frmCommande = new FrmCommande();
             frmCommande.Show();

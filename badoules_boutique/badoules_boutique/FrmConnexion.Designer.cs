@@ -2,155 +2,170 @@
 {
     partial class FrmConnexion
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
+            if (disposing && (components != null)) components.Dispose();
             base.Dispose(disposing);
         }
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            this.btnAnnuler = new System.Windows.Forms.Button();
-            this.btnConnexion = new System.Windows.Forms.Button();
-            this.lblPasse = new System.Windows.Forms.Label();
-            this.lblLogin = new System.Windows.Forms.Label();
-            this.txtBoxPasse = new System.Windows.Forms.TextBox();
-            this.txtBoxLogin = new System.Windows.Forms.TextBox();
+            this.pnlCarte = new System.Windows.Forms.Panel();
             this.lblConnexion = new System.Windows.Forms.Label();
+            this.lblSous = new System.Windows.Forms.Label();
+            this.lblLogin = new System.Windows.Forms.Label();
+            this.txtBoxLogin = new System.Windows.Forms.TextBox();
+            this.lblPasse = new System.Windows.Forms.Label();
+            this.txtBoxPasse = new System.Windows.Forms.TextBox();
+            this.btnConnexion = new System.Windows.Forms.Button();
+            this.btnAnnuler = new System.Windows.Forms.Button();
             this.btnInscrire = new System.Windows.Forms.Button();
+            this.lblSeparateur = new System.Windows.Forms.Label();
+            this.pnlCarte.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // btnAnnuler
-            // 
-            this.btnAnnuler.BackColor = System.Drawing.Color.Red;
-            this.btnAnnuler.Font = new System.Drawing.Font("Matura MT Script Capitals", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAnnuler.Location = new System.Drawing.Point(50, 343);
-            this.btnAnnuler.Name = "btnAnnuler";
-            this.btnAnnuler.Size = new System.Drawing.Size(111, 59);
-            this.btnAnnuler.TabIndex = 13;
-            this.btnAnnuler.Text = "Annuler";
-            this.btnAnnuler.UseVisualStyleBackColor = false;
-            this.btnAnnuler.Click += new System.EventHandler(this.btnAnnuler_Click);
-            // 
-            // btnConnexion
-            // 
-            this.btnConnexion.BackColor = System.Drawing.Color.White;
-            this.btnConnexion.Font = new System.Drawing.Font("Matura MT Script Capitals", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnConnexion.Location = new System.Drawing.Point(306, 343);
-            this.btnConnexion.Name = "btnConnexion";
-            this.btnConnexion.Size = new System.Drawing.Size(111, 59);
-            this.btnConnexion.TabIndex = 12;
-            this.btnConnexion.Text = "Connexion";
-            this.btnConnexion.UseVisualStyleBackColor = false;
-            this.btnConnexion.Click += new System.EventHandler(this.btnConnexion_Click);
-            // 
-            // lblPasse
-            // 
-            this.lblPasse.AutoSize = true;
-            this.lblPasse.Font = new System.Drawing.Font("Matura MT Script Capitals", 15.75F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPasse.Location = new System.Drawing.Point(157, 241);
-            this.lblPasse.Name = "lblPasse";
-            this.lblPasse.Size = new System.Drawing.Size(194, 28);
-            this.lblPasse.TabIndex = 11;
-            this.lblPasse.Text = "Mots De Passe";
-            // 
-            // lblLogin
-            // 
-            this.lblLogin.AutoSize = true;
-            this.lblLogin.Font = new System.Drawing.Font("Matura MT Script Capitals", 15.75F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblLogin.Location = new System.Drawing.Point(271, 156);
-            this.lblLogin.Name = "lblLogin";
-            this.lblLogin.Size = new System.Drawing.Size(80, 28);
-            this.lblLogin.TabIndex = 10;
-            this.lblLogin.Text = "Login";
-            // 
-            // txtBoxPasse
-            // 
-            this.txtBoxPasse.Location = new System.Drawing.Point(375, 249);
-            this.txtBoxPasse.Name = "txtBoxPasse";
-            this.txtBoxPasse.Size = new System.Drawing.Size(100, 20);
-            this.txtBoxPasse.TabIndex = 9;
-            this.txtBoxPasse.TextChanged += new System.EventHandler(this.txtBoxPasse_TextChanged);
-            // 
-            // txtBoxLogin
-            // 
-            this.txtBoxLogin.Location = new System.Drawing.Point(375, 160);
-            this.txtBoxLogin.Name = "txtBoxLogin";
-            this.txtBoxLogin.Size = new System.Drawing.Size(100, 20);
-            this.txtBoxLogin.TabIndex = 8;
-            this.txtBoxLogin.TextChanged += new System.EventHandler(this.txtBoxLogin_TextChanged);
-            // 
-            // lblConnexion
-            // 
+
+            // ── Carte centrale ─────────────────────────────────────────
+            this.pnlCarte.BackColor = System.Drawing.Color.FromArgb(38, 38, 58);
+            this.pnlCarte.Size = new System.Drawing.Size(420, 420);
+            this.pnlCarte.Location = new System.Drawing.Point(190, 55);
+            this.pnlCarte.Controls.Add(this.lblConnexion);
+            this.pnlCarte.Controls.Add(this.lblSous);
+            this.pnlCarte.Controls.Add(this.lblLogin);
+            this.pnlCarte.Controls.Add(this.txtBoxLogin);
+            this.pnlCarte.Controls.Add(this.lblPasse);
+            this.pnlCarte.Controls.Add(this.txtBoxPasse);
+            this.pnlCarte.Controls.Add(this.btnConnexion);
+            this.pnlCarte.Controls.Add(this.btnAnnuler);
+            this.pnlCarte.Controls.Add(this.lblSeparateur);
+            this.pnlCarte.Controls.Add(this.btnInscrire);
+
+            // ── Titre ──────────────────────────────────────────────────
+            this.lblConnexion.Text = "Connexion";
+            this.lblConnexion.Font = new System.Drawing.Font("Segoe UI", 22f, System.Drawing.FontStyle.Bold);
+            this.lblConnexion.ForeColor = System.Drawing.Color.White;
             this.lblConnexion.AutoSize = true;
-            this.lblConnexion.BackColor = System.Drawing.Color.Yellow;
-            this.lblConnexion.Font = new System.Drawing.Font("Matura MT Script Capitals", 27.75F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblConnexion.Location = new System.Drawing.Point(167, 48);
-            this.lblConnexion.Name = "lblConnexion";
-            this.lblConnexion.Size = new System.Drawing.Size(477, 50);
-            this.lblConnexion.TabIndex = 7;
-            this.lblConnexion.Text = "Connexion à votre compte :";
-            // 
-            // btnInscrire
-            // 
-            this.btnInscrire.BackColor = System.Drawing.Color.LimeGreen;
-            this.btnInscrire.Font = new System.Drawing.Font("Matura MT Script Capitals", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnInscrire.Location = new System.Drawing.Point(569, 344);
+            this.lblConnexion.Location = new System.Drawing.Point(130, 35);
+
+            this.lblSous.Text = "Accédez à votre espace boutique";
+            this.lblSous.Font = new System.Drawing.Font("Segoe UI", 9f);
+            this.lblSous.ForeColor = System.Drawing.Color.FromArgb(160, 160, 190);
+            this.lblSous.AutoSize = true;
+            this.lblSous.Location = new System.Drawing.Point(90, 78);
+
+            // ── Login ──────────────────────────────────────────────────
+            this.lblLogin.Text = "Login";
+            this.lblLogin.Font = new System.Drawing.Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold);
+            this.lblLogin.ForeColor = System.Drawing.Color.FromArgb(180, 170, 255);
+            this.lblLogin.AutoSize = true;
+            this.lblLogin.Location = new System.Drawing.Point(40, 125);
+
+            this.txtBoxLogin.Location = new System.Drawing.Point(40, 148);
+            this.txtBoxLogin.Size = new System.Drawing.Size(340, 26);
+            this.txtBoxLogin.Font = new System.Drawing.Font("Segoe UI", 10f);
+            this.txtBoxLogin.BackColor = System.Drawing.Color.FromArgb(55, 55, 78);
+            this.txtBoxLogin.ForeColor = System.Drawing.Color.White;
+            this.txtBoxLogin.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtBoxLogin.Text = "Votre identifiant...";
+            this.txtBoxLogin.Name = "txtBoxLogin";
+            this.txtBoxLogin.TextChanged += new System.EventHandler(this.txtBoxLogin_TextChanged);
+
+            // ── Mot de passe ───────────────────────────────────────────
+            this.lblPasse.Text = "Mot de passe";
+            this.lblPasse.Font = new System.Drawing.Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold);
+            this.lblPasse.ForeColor = System.Drawing.Color.FromArgb(180, 170, 255);
+            this.lblPasse.AutoSize = true;
+            this.lblPasse.Location = new System.Drawing.Point(40, 200);
+
+            this.txtBoxPasse.Location = new System.Drawing.Point(40, 223);
+            this.txtBoxPasse.Size = new System.Drawing.Size(340, 26);
+            this.txtBoxPasse.Font = new System.Drawing.Font("Segoe UI", 10f);
+            this.txtBoxPasse.BackColor = System.Drawing.Color.FromArgb(55, 55, 78);
+            this.txtBoxPasse.ForeColor = System.Drawing.Color.White;
+            this.txtBoxPasse.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtBoxPasse.Text = "Votre mot de passe...";
+            this.txtBoxPasse.Name = "txtBoxPasse";
+            this.txtBoxPasse.TextChanged += new System.EventHandler(this.txtBoxPasse_TextChanged);
+
+            // ── Bouton Connexion ───────────────────────────────────────
+            this.btnConnexion.Text = "Se connecter →";
+            this.btnConnexion.Font = new System.Drawing.Font("Segoe UI", 10f, System.Drawing.FontStyle.Bold);
+            this.btnConnexion.BackColor = System.Drawing.Color.FromArgb(108, 99, 255);
+            this.btnConnexion.ForeColor = System.Drawing.Color.White;
+            this.btnConnexion.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnConnexion.FlatAppearance.BorderSize = 0;
+            this.btnConnexion.Location = new System.Drawing.Point(40, 285);
+            this.btnConnexion.Size = new System.Drawing.Size(340, 38);
+            this.btnConnexion.Name = "btnConnexion";
+            this.btnConnexion.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnConnexion.Click += new System.EventHandler(this.btnConnexion_Click);
+
+            // ── Séparateur ─────────────────────────────────────────────
+            this.lblSeparateur.Text = "─────────  ou  ─────────";
+            this.lblSeparateur.Font = new System.Drawing.Font("Segoe UI", 8f);
+            this.lblSeparateur.ForeColor = System.Drawing.Color.FromArgb(100, 100, 130);
+            this.lblSeparateur.AutoSize = true;
+            this.lblSeparateur.Location = new System.Drawing.Point(80, 340);
+
+            // ── Bouton S'inscrire ──────────────────────────────────────
+            this.btnInscrire.Text = "Créer un compte";
+            this.btnInscrire.Font = new System.Drawing.Font("Segoe UI", 9f);
+            this.btnInscrire.BackColor = System.Drawing.Color.Transparent;
+            this.btnInscrire.ForeColor = System.Drawing.Color.FromArgb(130, 220, 180);
+            this.btnInscrire.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnInscrire.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(130, 220, 180);
+            this.btnInscrire.FlatAppearance.BorderSize = 1;
+            this.btnInscrire.Location = new System.Drawing.Point(40, 362);
+            this.btnInscrire.Size = new System.Drawing.Size(160, 34);
             this.btnInscrire.Name = "btnInscrire";
-            this.btnInscrire.Size = new System.Drawing.Size(111, 59);
-            this.btnInscrire.TabIndex = 14;
-            this.btnInscrire.Text = "S\'inscrire";
-            this.btnInscrire.UseVisualStyleBackColor = false;
+            this.btnInscrire.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnInscrire.Click += new System.EventHandler(this.btnInscrire_Click);
-            // 
-            // FrmConnexion
-            // 
+
+            // ── Bouton Annuler ─────────────────────────────────────────
+            this.btnAnnuler.Text = "Annuler";
+            this.btnAnnuler.Font = new System.Drawing.Font("Segoe UI", 9f);
+            this.btnAnnuler.BackColor = System.Drawing.Color.Transparent;
+            this.btnAnnuler.ForeColor = System.Drawing.Color.FromArgb(200, 80, 80);
+            this.btnAnnuler.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAnnuler.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(200, 80, 80);
+            this.btnAnnuler.FlatAppearance.BorderSize = 1;
+            this.btnAnnuler.Location = new System.Drawing.Point(220, 362);
+            this.btnAnnuler.Size = new System.Drawing.Size(160, 34);
+            this.btnAnnuler.Name = "btnAnnuler";
+            this.btnAnnuler.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAnnuler.Click += new System.EventHandler(this.btnAnnuler_Click);
+
+            // ── FrmConnexion ───────────────────────────────────────────
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Controls.Add(this.btnInscrire);
-            this.Controls.Add(this.btnAnnuler);
-            this.Controls.Add(this.btnConnexion);
-            this.Controls.Add(this.lblPasse);
-            this.Controls.Add(this.lblLogin);
-            this.Controls.Add(this.txtBoxPasse);
-            this.Controls.Add(this.txtBoxLogin);
-            this.Controls.Add(this.lblConnexion);
+            this.BackColor = System.Drawing.Color.FromArgb(22, 22, 35);
+            this.ClientSize = new System.Drawing.Size(800, 530);
+            this.Controls.Add(this.pnlCarte);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
             this.Name = "FrmConnexion";
-            this.Text = "FrmConnection";
+            this.Text = "Connexion — Badoulès Boutique";
             this.Load += new System.EventHandler(this.FrmConnexion_Load);
+            this.pnlCarte.ResumeLayout(false);
+            this.pnlCarte.PerformLayout();
             this.ResumeLayout(false);
-            this.PerformLayout();
-
         }
 
         #endregion
 
-        private System.Windows.Forms.Button btnAnnuler;
-        private System.Windows.Forms.Button btnConnexion;
-        private System.Windows.Forms.Label lblPasse;
-        private System.Windows.Forms.Label lblLogin;
-        private System.Windows.Forms.TextBox txtBoxPasse;
-        private System.Windows.Forms.TextBox txtBoxLogin;
+        private System.Windows.Forms.Panel pnlCarte;
         private System.Windows.Forms.Label lblConnexion;
+        private System.Windows.Forms.Label lblSous;
+        private System.Windows.Forms.Label lblLogin;
+        private System.Windows.Forms.TextBox txtBoxLogin;
+        private System.Windows.Forms.Label lblPasse;
+        private System.Windows.Forms.TextBox txtBoxPasse;
+        private System.Windows.Forms.Button btnConnexion;
+        private System.Windows.Forms.Button btnAnnuler;
         private System.Windows.Forms.Button btnInscrire;
+        private System.Windows.Forms.Label lblSeparateur;
     }
 }

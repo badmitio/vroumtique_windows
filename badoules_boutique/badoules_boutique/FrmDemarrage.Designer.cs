@@ -1,31 +1,17 @@
 ﻿namespace badoules_boutique
 {
-    partial class Test
+    partial class FrmDemarrage
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
+            if (disposing && (components != null)) components.Dispose();
             base.Dispose(disposing);
         }
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
@@ -33,115 +19,142 @@
             this.Client = new System.Windows.Forms.ToolStripMenuItem();
             this.Categorie = new System.Windows.Forms.ToolStripMenuItem();
             this.Fournisseur = new System.Windows.Forms.ToolStripMenuItem();
+            this.Commande = new System.Windows.Forms.ToolStripMenuItem();
             this.Ecurie = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip2 = new System.Windows.Forms.MenuStrip();
             this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.connexion = new System.Windows.Forms.ToolStripMenuItem();
-            this.teste = new System.Windows.Forms.ToolStripMenuItem();
+            this.admin = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.menuStrip2.SuspendLayout();
             this.SuspendLayout();
             // 
             // menuStrip1
             // 
-            this.menuStrip1.BackColor = System.Drawing.Color.Transparent;
+            this.menuStrip1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
+            this.menuStrip1.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.menuStrip1.ForeColor = System.Drawing.Color.White;
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.Produit,
             this.Client,
             this.Categorie,
             this.Fournisseur,
+            this.Commande,
             this.Ecurie});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
-            this.menuStrip1.Size = new System.Drawing.Size(1204, 24);
+            this.menuStrip1.Padding = new System.Windows.Forms.Padding(8, 4, 0, 4);
+            this.menuStrip1.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional;
+            this.menuStrip1.Size = new System.Drawing.Size(1165, 31);
             this.menuStrip1.TabIndex = 0;
-            this.menuStrip1.Text = "menuStrip1";
             // 
             // Produit
             // 
+            this.Produit.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.Produit.ForeColor = System.Drawing.Color.White;
             this.Produit.Name = "Produit";
-            this.Produit.Size = new System.Drawing.Size(58, 20);
-            this.Produit.Text = "Produit";
+            this.Produit.Padding = new System.Windows.Forms.Padding(10, 0, 10, 0);
+            this.Produit.Size = new System.Drawing.Size(111, 23);
+            this.Produit.Text = "🛍  Produits";
             this.Produit.Click += new System.EventHandler(this.Produit_Click);
             // 
             // Client
             // 
+            this.Client.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.Client.ForeColor = System.Drawing.Color.White;
             this.Client.Name = "Client";
-            this.Client.Size = new System.Drawing.Size(50, 20);
-            this.Client.Text = "Client";
+            this.Client.Padding = new System.Windows.Forms.Padding(10, 0, 10, 0);
+            this.Client.Size = new System.Drawing.Size(101, 23);
+            this.Client.Text = "👤  Clients";
             this.Client.Click += new System.EventHandler(this.client_Click);
             // 
             // Categorie
             // 
+            this.Categorie.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.Categorie.ForeColor = System.Drawing.Color.White;
             this.Categorie.Name = "Categorie";
-            this.Categorie.Size = new System.Drawing.Size(70, 20);
-            this.Categorie.Text = "Catégorie";
+            this.Categorie.Padding = new System.Windows.Forms.Padding(10, 0, 10, 0);
+            this.Categorie.Size = new System.Drawing.Size(125, 23);
+            this.Categorie.Text = "📂  Catégories";
             this.Categorie.Click += new System.EventHandler(this.Categorie_Click);
             // 
             // Fournisseur
             // 
+            this.Fournisseur.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.Fournisseur.ForeColor = System.Drawing.Color.White;
             this.Fournisseur.Name = "Fournisseur";
-            this.Fournisseur.Size = new System.Drawing.Size(80, 20);
-            this.Fournisseur.Text = "Fournisseur";
+            this.Fournisseur.Padding = new System.Windows.Forms.Padding(10, 0, 10, 0);
+            this.Fournisseur.Size = new System.Drawing.Size(137, 23);
+            this.Fournisseur.Text = "🏭  Fournisseurs";
             this.Fournisseur.Click += new System.EventHandler(this.Fournisseur_Click);
+            // 
+            // Commande
+            // 
+            this.Commande.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Commande.ForeColor = System.Drawing.Color.White;
+            this.Commande.Name = "Commande";
+            this.Commande.Padding = new System.Windows.Forms.Padding(10, 0, 10, 0);
+            this.Commande.Size = new System.Drawing.Size(131, 23);
+            this.Commande.Text = "🧾  Commandes";
+            this.Commande.Click += new System.EventHandler(this.Commande_Click);
             // 
             // Ecurie
             // 
             this.Ecurie.Name = "Ecurie";
-            this.Ecurie.Size = new System.Drawing.Size(51, 20);
+            this.Ecurie.Size = new System.Drawing.Size(57, 23);
             this.Ecurie.Text = "Ecurie";
             this.Ecurie.Click += new System.EventHandler(this.Ecurie_Click);
             // 
             // menuStrip2
             // 
-            this.menuStrip2.BackColor = System.Drawing.Color.Transparent;
-            this.menuStrip2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.menuStrip2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
             this.menuStrip2.Dock = System.Windows.Forms.DockStyle.Right;
+            this.menuStrip2.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.menuStrip2.ForeColor = System.Drawing.Color.White;
             this.menuStrip2.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripMenuItem1,
             this.connexion,
-            this.teste});
-            this.menuStrip2.Location = new System.Drawing.Point(1204, 0);
+            this.admin});
+            this.menuStrip2.Location = new System.Drawing.Point(1165, 0);
             this.menuStrip2.Name = "menuStrip2";
-            this.menuStrip2.Size = new System.Drawing.Size(80, 411);
-            this.menuStrip2.TabIndex = 2;
-            this.menuStrip2.Text = "menuStrip2";
+            this.menuStrip2.Size = new System.Drawing.Size(119, 720);
+            this.menuStrip2.TabIndex = 1;
             // 
             // toolStripMenuItem1
             // 
             this.toolStripMenuItem1.Name = "toolStripMenuItem1";
-            this.toolStripMenuItem1.Size = new System.Drawing.Size(67, 4);
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(106, 4);
             // 
             // connexion
             // 
+            this.connexion.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.connexion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(220)))), ((int)(((byte)(180)))));
             this.connexion.Name = "connexion";
-            this.connexion.Size = new System.Drawing.Size(67, 19);
-            this.connexion.Text = "connexion";
+            this.connexion.Size = new System.Drawing.Size(106, 23);
+            this.connexion.Text = "🔑  Connexion";
             this.connexion.Click += new System.EventHandler(this.connexion_Click);
             // 
-            // teste
+            // admin
             // 
-            this.teste.Name = "teste";
-            this.teste.Size = new System.Drawing.Size(73, 19);
-            this.teste.Text = "commande";
-            this.teste.Visible = false;
-            this.teste.Click += new System.EventHandler(this.teste_Click);
+            this.admin.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.admin.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(160)))), ((int)(((byte)(80)))));
+            this.admin.Name = "admin";
+            this.admin.Size = new System.Drawing.Size(106, 23);
+            this.admin.Text = "⚙  Admin";
+            this.admin.Visible = false;
             // 
-            // Test
+            // FrmDemarrage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(1284, 411);
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(22)))), ((int)(((byte)(35)))));
+            this.ClientSize = new System.Drawing.Size(1284, 720);
             this.Controls.Add(this.menuStrip1);
             this.Controls.Add(this.menuStrip2);
-            this.DoubleBuffered = true;
             this.IsMdiContainer = true;
             this.MainMenuStrip = this.menuStrip1;
-            this.Name = "Test";
-            this.Text = "FrmDemarrage";
+            this.Name = "FrmDemarrage";
+            this.Text = "Badoulès Boutique";
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
             this.menuStrip2.ResumeLayout(false);
@@ -158,10 +171,11 @@
         private System.Windows.Forms.ToolStripMenuItem Client;
         private System.Windows.Forms.ToolStripMenuItem Categorie;
         private System.Windows.Forms.ToolStripMenuItem Fournisseur;
+        private System.Windows.Forms.ToolStripMenuItem Commande;
         private System.Windows.Forms.MenuStrip menuStrip2;
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem connexion;
-        private System.Windows.Forms.ToolStripMenuItem teste;
+        private System.Windows.Forms.ToolStripMenuItem admin;
         private System.Windows.Forms.ToolStripMenuItem Ecurie;
     }
 }

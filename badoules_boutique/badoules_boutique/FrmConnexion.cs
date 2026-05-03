@@ -67,7 +67,7 @@ namespace badoules_boutique
                 bool estAdmin = Convert.ToInt32(utilisateur["isAdmin"]) == 1;
 
                 // Informer le formulaire parent des droits obtenus
-                Test parent = (Test)this.MdiParent;
+                FrmDemarrage parent = (FrmDemarrage)this.MdiParent;
                 parent.EstConnecter(estAdmin);
 
                 this.Close();
@@ -89,10 +89,11 @@ namespace badoules_boutique
 
         private void btnInscrire_Click(object sender, EventArgs e)
         {
-            Form frmInscription = new FrmInscription();
+            GestionBoutique.seConnecter();
+            FrmInscription frmInscription = new FrmInscription();
             frmInscription.Show();
             this.Close();
-            frmInscription.MdiParent = this;
+            
         }
     }
 }

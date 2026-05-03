@@ -28,6 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             this.dgvListeClients = new System.Windows.Forms.DataGridView();
             this.cbClients = new System.Windows.Forms.ComboBox();
             this.txtNom = new System.Windows.Forms.TextBox();
@@ -47,16 +50,39 @@
             this.lblCodePostal = new System.Windows.Forms.Label();
             this.lblRue = new System.Windows.Forms.Label();
             this.txtRecherche = new System.Windows.Forms.TextBox();
+            this.lblRecherche = new System.Windows.Forms.Label();
             this.btnModifier = new System.Windows.Forms.Button();
             this.btnSupprimer = new System.Windows.Forms.Button();
-            this.lblRecherche = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgvListeClients)).BeginInit();
             this.SuspendLayout();
             // 
             // dgvListeClients
             // 
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.Red;
+            this.dgvListeClients.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvListeClients.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
+            this.dgvListeClients.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.Firebrick;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvListeClients.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvListeClients.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvListeClients.Location = new System.Drawing.Point(8, 8);
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(38)))), ((int)(((byte)(58)))));
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.Firebrick;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.Silver;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvListeClients.DefaultCellStyle = dataGridViewCellStyle3;
+            this.dgvListeClients.EnableHeadersVisualStyles = false;
+            this.dgvListeClients.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(60)))), ((int)(((byte)(85)))));
+            this.dgvListeClients.Location = new System.Drawing.Point(11, 11);
             this.dgvListeClients.Margin = new System.Windows.Forms.Padding(2);
             this.dgvListeClients.Name = "dgvListeClients";
             this.dgvListeClients.RowHeadersWidth = 62;
@@ -66,6 +92,9 @@
             // 
             // cbClients
             // 
+            this.cbClients.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(55)))), ((int)(((byte)(78)))));
+            this.cbClients.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cbClients.ForeColor = System.Drawing.Color.White;
             this.cbClients.FormattingEnabled = true;
             this.cbClients.Location = new System.Drawing.Point(73, 296);
             this.cbClients.Margin = new System.Windows.Forms.Padding(2);
@@ -76,6 +105,9 @@
             // 
             // txtNom
             // 
+            this.txtNom.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(55)))), ((int)(((byte)(78)))));
+            this.txtNom.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtNom.ForeColor = System.Drawing.Color.White;
             this.txtNom.Location = new System.Drawing.Point(271, 296);
             this.txtNom.Margin = new System.Windows.Forms.Padding(2);
             this.txtNom.Name = "txtNom";
@@ -85,26 +117,33 @@
             // lblNom
             // 
             this.lblNom.AutoSize = true;
+            this.lblNom.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblNom.ForeColor = System.Drawing.Color.Firebrick;
             this.lblNom.Location = new System.Drawing.Point(225, 300);
             this.lblNom.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblNom.Name = "lblNom";
-            this.lblNom.Size = new System.Drawing.Size(35, 13);
+            this.lblNom.Size = new System.Drawing.Size(40, 15);
             this.lblNom.TabIndex = 3;
             this.lblNom.Text = "Nom :";
             // 
             // lblPrenom
             // 
             this.lblPrenom.AutoSize = true;
+            this.lblPrenom.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblPrenom.ForeColor = System.Drawing.Color.Firebrick;
             this.lblPrenom.Location = new System.Drawing.Point(406, 300);
             this.lblPrenom.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblPrenom.Name = "lblPrenom";
-            this.lblPrenom.Size = new System.Drawing.Size(49, 13);
+            this.lblPrenom.Size = new System.Drawing.Size(57, 15);
             this.lblPrenom.TabIndex = 5;
             this.lblPrenom.Text = "Prénom :";
             // 
             // txtPrenom
             // 
-            this.txtPrenom.Location = new System.Drawing.Point(458, 296);
+            this.txtPrenom.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(55)))), ((int)(((byte)(78)))));
+            this.txtPrenom.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtPrenom.ForeColor = System.Drawing.Color.White;
+            this.txtPrenom.Location = new System.Drawing.Point(467, 296);
             this.txtPrenom.Margin = new System.Windows.Forms.Padding(2);
             this.txtPrenom.Name = "txtPrenom";
             this.txtPrenom.Size = new System.Drawing.Size(121, 20);
@@ -113,44 +152,60 @@
             // lblClients
             // 
             this.lblClients.AutoSize = true;
+            this.lblClients.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblClients.ForeColor = System.Drawing.Color.Firebrick;
             this.lblClients.Location = new System.Drawing.Point(19, 300);
             this.lblClients.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblClients.Name = "lblClients";
-            this.lblClients.Size = new System.Drawing.Size(44, 13);
+            this.lblClients.Size = new System.Drawing.Size(50, 15);
             this.lblClients.TabIndex = 6;
             this.lblClients.Text = "Clients :";
             // 
             // btnAjouter
             // 
-            this.btnAjouter.Location = new System.Drawing.Point(22, 363);
+            this.btnAjouter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(108)))), ((int)(((byte)(99)))), ((int)(((byte)(255)))));
+            this.btnAjouter.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAjouter.FlatAppearance.BorderSize = 0;
+            this.btnAjouter.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAjouter.ForeColor = System.Drawing.Color.White;
+            this.btnAjouter.Location = new System.Drawing.Point(8, 379);
             this.btnAjouter.Name = "btnAjouter";
             this.btnAjouter.Size = new System.Drawing.Size(75, 23);
             this.btnAjouter.TabIndex = 7;
             this.btnAjouter.Text = "+";
-            this.btnAjouter.UseVisualStyleBackColor = true;
+            this.btnAjouter.UseVisualStyleBackColor = false;
             this.btnAjouter.Click += new System.EventHandler(this.btnAjouter_Click);
             // 
             // txtCodePostal
             // 
-            this.txtCodePostal.Location = new System.Drawing.Point(1152, 86);
+            this.txtCodePostal.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(55)))), ((int)(((byte)(78)))));
+            this.txtCodePostal.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtCodePostal.ForeColor = System.Drawing.Color.White;
+            this.txtCodePostal.Location = new System.Drawing.Point(321, 342);
             this.txtCodePostal.Margin = new System.Windows.Forms.Padding(2);
             this.txtCodePostal.Name = "txtCodePostal";
-            this.txtCodePostal.Size = new System.Drawing.Size(121, 20);
+            this.txtCodePostal.Size = new System.Drawing.Size(69, 20);
             this.txtCodePostal.TabIndex = 8;
             this.txtCodePostal.Visible = false;
             // 
             // txtRue
             // 
-            this.txtRue.Location = new System.Drawing.Point(1152, 47);
+            this.txtRue.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(55)))), ((int)(((byte)(78)))));
+            this.txtRue.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtRue.ForeColor = System.Drawing.Color.White;
+            this.txtRue.Location = new System.Drawing.Point(53, 342);
             this.txtRue.Margin = new System.Windows.Forms.Padding(2);
             this.txtRue.Name = "txtRue";
-            this.txtRue.Size = new System.Drawing.Size(121, 20);
+            this.txtRue.Size = new System.Drawing.Size(186, 20);
             this.txtRue.TabIndex = 9;
             this.txtRue.Visible = false;
             // 
             // txtVille
             // 
-            this.txtVille.Location = new System.Drawing.Point(1152, 129);
+            this.txtVille.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(55)))), ((int)(((byte)(78)))));
+            this.txtVille.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtVille.ForeColor = System.Drawing.Color.White;
+            this.txtVille.Location = new System.Drawing.Point(446, 342);
             this.txtVille.Margin = new System.Windows.Forms.Padding(2);
             this.txtVille.Name = "txtVille";
             this.txtVille.Size = new System.Drawing.Size(121, 20);
@@ -159,7 +214,10 @@
             // 
             // txtTel
             // 
-            this.txtTel.Location = new System.Drawing.Point(1152, 172);
+            this.txtTel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(55)))), ((int)(((byte)(78)))));
+            this.txtTel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtTel.ForeColor = System.Drawing.Color.White;
+            this.txtTel.Location = new System.Drawing.Point(604, 341);
             this.txtTel.Margin = new System.Windows.Forms.Padding(2);
             this.txtTel.Name = "txtTel";
             this.txtTel.Size = new System.Drawing.Size(121, 20);
@@ -168,20 +226,25 @@
             // 
             // txtEmail
             // 
-            this.txtEmail.Location = new System.Drawing.Point(1152, 216);
+            this.txtEmail.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(55)))), ((int)(((byte)(78)))));
+            this.txtEmail.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtEmail.ForeColor = System.Drawing.Color.White;
+            this.txtEmail.Location = new System.Drawing.Point(775, 342);
             this.txtEmail.Margin = new System.Windows.Forms.Padding(2);
             this.txtEmail.Name = "txtEmail";
-            this.txtEmail.Size = new System.Drawing.Size(121, 20);
+            this.txtEmail.Size = new System.Drawing.Size(201, 20);
             this.txtEmail.TabIndex = 12;
             this.txtEmail.Visible = false;
             // 
             // lblEmail
             // 
             this.lblEmail.AutoSize = true;
-            this.lblEmail.Location = new System.Drawing.Point(1082, 223);
+            this.lblEmail.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblEmail.ForeColor = System.Drawing.Color.Firebrick;
+            this.lblEmail.Location = new System.Drawing.Point(729, 342);
             this.lblEmail.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblEmail.Name = "lblEmail";
-            this.lblEmail.Size = new System.Drawing.Size(38, 13);
+            this.lblEmail.Size = new System.Drawing.Size(42, 15);
             this.lblEmail.TabIndex = 14;
             this.lblEmail.Text = "Email :";
             this.lblEmail.Visible = false;
@@ -189,10 +252,12 @@
             // lblTel
             // 
             this.lblTel.AutoSize = true;
-            this.lblTel.Location = new System.Drawing.Point(1082, 179);
+            this.lblTel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblTel.ForeColor = System.Drawing.Color.Firebrick;
+            this.lblTel.Location = new System.Drawing.Point(571, 342);
             this.lblTel.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblTel.Name = "lblTel";
-            this.lblTel.Size = new System.Drawing.Size(28, 13);
+            this.lblTel.Size = new System.Drawing.Size(29, 15);
             this.lblTel.TabIndex = 15;
             this.lblTel.Text = "Tel :";
             this.lblTel.Visible = false;
@@ -200,10 +265,12 @@
             // lblVille
             // 
             this.lblVille.AutoSize = true;
-            this.lblVille.Location = new System.Drawing.Point(1082, 136);
+            this.lblVille.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblVille.ForeColor = System.Drawing.Color.Firebrick;
+            this.lblVille.Location = new System.Drawing.Point(406, 342);
             this.lblVille.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblVille.Name = "lblVille";
-            this.lblVille.Size = new System.Drawing.Size(31, 13);
+            this.lblVille.Size = new System.Drawing.Size(36, 15);
             this.lblVille.TabIndex = 16;
             this.lblVille.Text = "ville :";
             this.lblVille.Visible = false;
@@ -211,10 +278,12 @@
             // lblCodePostal
             // 
             this.lblCodePostal.AutoSize = true;
-            this.lblCodePostal.Location = new System.Drawing.Point(1082, 93);
+            this.lblCodePostal.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblCodePostal.ForeColor = System.Drawing.Color.Firebrick;
+            this.lblCodePostal.Location = new System.Drawing.Point(243, 343);
             this.lblCodePostal.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblCodePostal.Name = "lblCodePostal";
-            this.lblCodePostal.Size = new System.Drawing.Size(67, 13);
+            this.lblCodePostal.Size = new System.Drawing.Size(74, 15);
             this.lblCodePostal.TabIndex = 17;
             this.lblCodePostal.Text = "CodePostal :";
             this.lblCodePostal.Visible = false;
@@ -222,10 +291,12 @@
             // lblRue
             // 
             this.lblRue.AutoSize = true;
-            this.lblRue.Location = new System.Drawing.Point(1082, 54);
+            this.lblRue.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblRue.ForeColor = System.Drawing.Color.Firebrick;
+            this.lblRue.Location = new System.Drawing.Point(14, 342);
             this.lblRue.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblRue.Name = "lblRue";
-            this.lblRue.Size = new System.Drawing.Size(33, 13);
+            this.lblRue.Size = new System.Drawing.Size(35, 15);
             this.lblRue.TabIndex = 18;
             this.lblRue.Text = "Rue :";
             this.lblRue.Visible = false;
@@ -235,18 +306,30 @@
             this.txtRecherche.Location = new System.Drawing.Point(690, 296);
             this.txtRecherche.Name = "txtRecherche";
             this.txtRecherche.Size = new System.Drawing.Size(200, 20);
-            this.txtRecherche.TabIndex = 19;
+            this.txtRecherche.TabIndex = 20;
+            this.txtRecherche.Text = "Nom, prénom ou ville...";
             this.txtRecherche.TextChanged += new System.EventHandler(this.txtRecherche_TextChanged);
+            // 
+            // lblRecherche
+            // 
+            this.lblRecherche.AutoSize = true;
+            this.lblRecherche.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblRecherche.ForeColor = System.Drawing.Color.Firebrick;
+            this.lblRecherche.Location = new System.Drawing.Point(600, 300);
+            this.lblRecherche.Name = "lblRecherche";
+            this.lblRecherche.Size = new System.Drawing.Size(89, 15);
+            this.lblRecherche.TabIndex = 19;
+            this.lblRecherche.Text = "🔍 Recherche :";
             // 
             // btnModifier
             // 
             this.btnModifier.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(167)))), ((int)(((byte)(69)))));
             this.btnModifier.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnModifier.ForeColor = System.Drawing.Color.White;
-            this.btnModifier.Location = new System.Drawing.Point(110, 363);
+            this.btnModifier.Location = new System.Drawing.Point(96, 379);
             this.btnModifier.Name = "btnModifier";
             this.btnModifier.Size = new System.Drawing.Size(85, 23);
-            this.btnModifier.TabIndex = 20;
+            this.btnModifier.TabIndex = 21;
             this.btnModifier.Text = "Modifier";
             this.btnModifier.UseVisualStyleBackColor = false;
             this.btnModifier.Click += new System.EventHandler(this.btnModifier_Click);
@@ -256,30 +339,20 @@
             this.btnSupprimer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(53)))), ((int)(((byte)(69)))));
             this.btnSupprimer.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSupprimer.ForeColor = System.Drawing.Color.White;
-            this.btnSupprimer.Location = new System.Drawing.Point(205, 363);
+            this.btnSupprimer.Location = new System.Drawing.Point(191, 379);
             this.btnSupprimer.Name = "btnSupprimer";
             this.btnSupprimer.Size = new System.Drawing.Size(85, 23);
-            this.btnSupprimer.TabIndex = 21;
+            this.btnSupprimer.TabIndex = 22;
             this.btnSupprimer.Text = "Supprimer";
             this.btnSupprimer.UseVisualStyleBackColor = false;
             this.btnSupprimer.Click += new System.EventHandler(this.btnSupprimer_Click);
-            // 
-            // lblRecherche
-            // 
-            this.lblRecherche.AutoSize = true;
-            this.lblRecherche.Location = new System.Drawing.Point(600, 300);
-            this.lblRecherche.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.lblRecherche.Name = "lblRecherche";
-            this.lblRecherche.Size = new System.Drawing.Size(49, 13);
-            this.lblRecherche.TabIndex = 22;
-            this.lblRecherche.Text = "Recherche :";
             // 
             // FrmListeClients
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1368, 411);
-            this.Controls.Add(this.lblRecherche);
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(22)))), ((int)(((byte)(35)))));
+            this.ClientSize = new System.Drawing.Size(983, 559);
             this.Controls.Add(this.lblRue);
             this.Controls.Add(this.lblCodePostal);
             this.Controls.Add(this.lblVille);
@@ -298,13 +371,13 @@
             this.Controls.Add(this.txtNom);
             this.Controls.Add(this.cbClients);
             this.Controls.Add(this.dgvListeClients);
+            this.Controls.Add(this.lblRecherche);
             this.Controls.Add(this.txtRecherche);
             this.Controls.Add(this.btnModifier);
             this.Controls.Add(this.btnSupprimer);
-            this.Controls.Add(this.lblRecherche);
             this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "FrmListeClients";
-            this.Text = "Liste de clients...";
+            this.Text = "👤 Gestion des clients";
             this.Load += new System.EventHandler(this.FrmListeClients_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvListeClients)).EndInit();
             this.ResumeLayout(false);
@@ -332,10 +405,10 @@
         private System.Windows.Forms.Label lblVille;
         private System.Windows.Forms.Label lblCodePostal;
         private System.Windows.Forms.Label lblRue;
-        private System.Windows.Forms.Button btnModifier;
-        private System.Windows.Forms.Button btnSupprimer;
+        // Nouveaux contrôles
         private System.Windows.Forms.TextBox txtRecherche;
         private System.Windows.Forms.Label lblRecherche;
+        private System.Windows.Forms.Button btnModifier;
+        private System.Windows.Forms.Button btnSupprimer;
     }
 }
-

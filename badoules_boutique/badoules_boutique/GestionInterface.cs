@@ -22,7 +22,7 @@ namespace badoules_boutique
         public static void coloriserDataGrid(DataGridView monDataDridView)
         {
             monDataDridView.DefaultCellStyle.Font = new Font("Bahnschrift Light", 9);
-            monDataDridView.DefaultCellStyle.SelectionBackColor = Color.FromArgb(108, 99, 255);
+            monDataDridView.DefaultCellStyle.SelectionBackColor = Color.FromArgb(178, 34, 34); // Firebrick
             monDataDridView.AlternatingRowsDefaultCellStyle.BackColor = Color.LightGray;
         }
 

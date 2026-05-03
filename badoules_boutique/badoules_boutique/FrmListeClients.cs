@@ -206,9 +206,7 @@ namespace badoules_boutique
             }
 
             int id = (int)cbClients.SelectedValue;
-            DialogResult confirm = MessageBox.Show(
-                "Supprimer le client « " + txtNom.Text + " " + txtPrenom.Text + " » ?",
-                "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            DialogResult confirm = MessageBox.Show("Supprimer le client « " + txtNom.Text + " " + txtPrenom.Text + " » ?","Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (confirm != DialogResult.Yes) return;
 
@@ -238,8 +236,6 @@ namespace badoules_boutique
             lblVille.Visible = true;
             lblTel.Visible = true;
             lblEmail.Visible = true;
-            Test.ActiveForm.Size = new Size(1300, 450);
-            FrmListeClients.ActiveForm.Size = new Size(1300, 450);
             if (btnAjouter.Text == "+")
             {
                 txtNom.Text = "";
@@ -272,8 +268,6 @@ namespace badoules_boutique
                         MessageBox.Show("Erreur lors de l'ajout du client : " + ex.Message);
                     }
                 }
-            FrmListeClients.ActiveForm.Size = new Size(1000, 450);
-            Test.ActiveForm.Size = new Size(1000, 450);
                 txtCodePostal.Visible = false;
                 txtRue.Visible = false;
                 txtVille.Visible = false;

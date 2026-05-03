@@ -47,6 +47,7 @@ namespace badoules_boutique
             try
             {
                 GestionUtilisateurs.inscrire(login, motDePasse, email);
+                GestionBoutique.seConnecter();
                 MessageBox.Show(
                     "Compte créé avec succès !\nVous pouvez maintenant vous connecter.",
                     "Inscription réussie",
