@@ -23,58 +23,65 @@ namespace badoules_boutique
             // Toujours visibles après connexion (admin ou non)
 
             // Réservé à l'admin uniquement
-            Commande.Visible = estAdmin;
+            Client.Visible = estAdmin;
             admin.Visible = estAdmin;
 
+        }
+
+        private void OuvrirFormulaire(Form frm)
+        {
+            frm.MdiParent = this;
+            frm.Show();
+            // Forcer la position après Show() car MDI la réinitialise
+            frm.Location = new Point(0, 0);
         }
 
         private void client_Click(object sender, EventArgs e)
         {
             Form frmListeClients = new FrmListeClients();
-            frmListeClients.Show();
-            frmListeClients.MdiParent = this;
+            OuvrirFormulaire(frmListeClients);
         }
 
         private void Produit_Click(object sender, EventArgs e)
         {
             Form frmListeProduits = new FrmListeProduits();
-            frmListeProduits.Show();
-            frmListeProduits.MdiParent = this;
+            OuvrirFormulaire(frmListeProduits);
         }
 
         private void Categorie_Click(object sender, EventArgs e)
         {
             Form frmListeCategories = new FrmListeCategories();
-            frmListeCategories.Show();
-            frmListeCategories.MdiParent = this;
+            OuvrirFormulaire(frmListeCategories);
         }
 
         private void Fournisseur_Click(object sender, EventArgs e)
         {
             Form frmListeFournisseur = new FrmListeFournisseurs();
-            frmListeFournisseur.Show();
-            frmListeFournisseur.MdiParent = this;
+            OuvrirFormulaire(frmListeFournisseur);
         }
 
         private void connexion_Click(object sender, EventArgs e)
         {
             Form frmConnexion = new FrmConnexion();
-            frmConnexion.Show();
-            frmConnexion.MdiParent = this;
+            OuvrirFormulaire(frmConnexion);
         }
 
         private void Commande_Click(object sender, EventArgs e)
         {
             Form frmCommande = new FrmCommande();
-            frmCommande.Show();
-            frmCommande.MdiParent = this;
+            OuvrirFormulaire(frmCommande);
         }
 
         private void Ecurie_Click(object sender, EventArgs e)
         {
             Form frmEcurie = new FrmListeEcurie();
-            frmEcurie.Show();
-            frmEcurie.MdiParent = this;
+            OuvrirFormulaire(frmEcurie);
+        }
+
+        private void admin_Click(object sender, EventArgs e)
+        {
+            Form frmAdmin = new FrmAdmin();
+            OuvrirFormulaire(frmAdmin);
         }
     }
 }

@@ -54,5 +54,24 @@ namespace GestionBD.MySQL
                 + login + "', '" + hash + "', '" + email + "', 0)";
             GestionBoutique.executerRequeteAction(requete);
         }
+
+        /// <summary>
+        /// Retourne la liste de tous les utilisateurs (sans le mot de passe)
+        /// </summary>
+        public static DataTable getTuples()
+        {
+            return GestionBoutique.getTuplesRequeteSelect(
+                "SELECT id, login, email, isAdmin FROM utilisateur", "getUtilisateurs");
+        }
+
+        /// <summary>
+        /// Passe un utilisateur admin (isAdmin = 1) ou retire ses droits (isAdmin = 0)
+        /// </summary>
+        public static void setAdmin(int id, bool isAdmin)
+        {
+            string valeur = isAdmin ? "1" : "0";
+            GestionBoutique.executerRequeteAction(
+                "UPDATE utilisateur SET isAdmin = " + valeur + " WHERE id = " + id);
+        }
     }
 }

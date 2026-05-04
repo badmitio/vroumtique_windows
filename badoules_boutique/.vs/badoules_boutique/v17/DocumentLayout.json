@@ -3,16 +3,28 @@
   "WorkspaceRootPath": "C:\\Users\\Moi\\Documents\\GitHub\\testfinal\\badoules_boutique\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|c:\\users\\moi\\documents\\github\\testfinal\\badoules_boutique\\badoules_boutique\\gestioninterface.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|solutionrelative:badoules_boutique\\gestioninterface.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|c:\\users\\moi\\documents\\github\\testfinal\\badoules_boutique\\badoules_boutique\\frmdemarrage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|C:\\Users\\Moi\\Documents\\GitHub\\testfinal\\badoules_boutique\\badoules_boutique\\frmdemarrage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|solutionrelative:badoules_boutique\\frmdemarrage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|C:\\Users\\Moi\\Documents\\GitHub\\testfinal\\badoules_boutique\\badoules_boutique\\frmdemarrage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|solutionrelative:badoules_boutique\\frmdemarrage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|c:\\users\\moi\\documents\\github\\testfinal\\badoules_boutique\\badoules_boutique\\frmadmin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|solutionrelative:badoules_boutique\\frmadmin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|c:\\users\\moi\\documents\\github\\testfinal\\badoules_boutique\\badoules_boutique\\frmadmin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|solutionrelative:badoules_boutique\\frmadmin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{61E7FEA8-CC10-4373-8D88-1A02BC1D0A98}|GestionBD\\GestionBD.csproj|c:\\users\\moi\\documents\\github\\testfinal\\badoules_boutique\\gestionbd\\gestionutilisateurs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{61E7FEA8-CC10-4373-8D88-1A02BC1D0A98}|GestionBD\\GestionBD.csproj|solutionrelative:gestionbd\\gestionutilisateurs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|c:\\users\\moi\\documents\\github\\testfinal\\badoules_boutique\\badoules_boutique\\gestioninterface.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|solutionrelative:badoules_boutique\\gestioninterface.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,11 +34,49 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 3,
+              "Title": "FrmAdmin.cs",
+              "DocumentMoniker": "C:\\Users\\Moi\\Documents\\GitHub\\testfinal\\badoules_boutique\\badoules_boutique\\FrmAdmin.cs",
+              "RelativeDocumentMoniker": "badoules_boutique\\FrmAdmin.cs",
+              "ToolTip": "C:\\Users\\Moi\\Documents\\GitHub\\testfinal\\badoules_boutique\\badoules_boutique\\FrmAdmin.cs",
+              "RelativeToolTip": "badoules_boutique\\FrmAdmin.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAwwHsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-04T10:23:48.384Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FrmAdmin.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\Moi\\Documents\\GitHub\\testfinal\\badoules_boutique\\badoules_boutique\\FrmAdmin.cs",
+              "RelativeDocumentMoniker": "badoules_boutique\\FrmAdmin.cs",
+              "ToolTip": "C:\\Users\\Moi\\Documents\\GitHub\\testfinal\\badoules_boutique\\badoules_boutique\\FrmAdmin.cs [Design]",
+              "RelativeToolTip": "badoules_boutique\\FrmAdmin.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-04T10:23:34.855Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "GestionUtilisateurs.cs",
+              "DocumentMoniker": "C:\\Users\\Moi\\Documents\\GitHub\\testfinal\\badoules_boutique\\GestionBD\\GestionUtilisateurs.cs",
+              "RelativeDocumentMoniker": "GestionBD\\GestionUtilisateurs.cs",
+              "ToolTip": "C:\\Users\\Moi\\Documents\\GitHub\\testfinal\\badoules_boutique\\GestionBD\\GestionUtilisateurs.cs",
+              "RelativeToolTip": "GestionBD\\GestionUtilisateurs.cs",
+              "ViewState": "AgIAADgAAAAAAAAAAAAwwEoAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-04T10:18:07.016Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
               "Title": "GestionInterface.cs",
               "DocumentMoniker": "C:\\Users\\Moi\\Documents\\GitHub\\testfinal\\badoules_boutique\\badoules_boutique\\GestionInterface.cs",
               "RelativeDocumentMoniker": "badoules_boutique\\GestionInterface.cs",
@@ -39,20 +89,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "FrmDemarrage.cs",
               "DocumentMoniker": "C:\\Users\\Moi\\Documents\\GitHub\\testfinal\\badoules_boutique\\badoules_boutique\\FrmDemarrage.cs",
               "RelativeDocumentMoniker": "badoules_boutique\\FrmDemarrage.cs",
               "ToolTip": "C:\\Users\\Moi\\Documents\\GitHub\\testfinal\\badoules_boutique\\badoules_boutique\\FrmDemarrage.cs",
               "RelativeToolTip": "badoules_boutique\\FrmDemarrage.cs",
-              "ViewState": "AgIAABgAAAAAAAAAAAAkwE0AAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-05-03T20:33:17.08Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "FrmDemarrage.cs [Design]",
               "DocumentMoniker": "C:\\Users\\Moi\\Documents\\GitHub\\testfinal\\badoules_boutique\\badoules_boutique\\FrmDemarrage.cs",
               "RelativeDocumentMoniker": "badoules_boutique\\FrmDemarrage.cs",

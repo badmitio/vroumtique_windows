@@ -121,3 +121,4 @@ C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\
 C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.FrmCommande.resources
 C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.FrmListeEcurie.resources
 C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.FrmDemarrage.resources
+C:\Users\Moi\Documents\GitHub\testfinal\badoules_boutique\badoules_boutique\obj\Debug\badoules_boutique.FrmAdmin.resources

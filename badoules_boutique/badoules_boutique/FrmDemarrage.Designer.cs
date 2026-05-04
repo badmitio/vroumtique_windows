@@ -14,6 +14,7 @@
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmDemarrage));
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.Produit = new System.Windows.Forms.ToolStripMenuItem();
             this.Client = new System.Windows.Forms.ToolStripMenuItem();
@@ -66,6 +67,7 @@
             this.Client.Padding = new System.Windows.Forms.Padding(10, 0, 10, 0);
             this.Client.Size = new System.Drawing.Size(101, 23);
             this.Client.Text = "👤  Clients";
+            this.Client.Visible = false;
             this.Client.Click += new System.EventHandler(this.client_Click);
             // 
             // Categorie
@@ -136,25 +138,29 @@
             // 
             // admin
             // 
-            this.admin.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.admin.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(160)))), ((int)(((byte)(80)))));
+            this.admin.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.admin.ForeColor = System.Drawing.Color.White;
             this.admin.Name = "admin";
-            this.admin.Size = new System.Drawing.Size(106, 23);
+            this.admin.Size = new System.Drawing.Size(106, 21);
             this.admin.Text = "⚙  Admin";
             this.admin.Visible = false;
+            this.admin.Click += new System.EventHandler(this.admin_Click);
             // 
             // FrmDemarrage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(22)))), ((int)(((byte)(35)))));
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
+            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(1284, 720);
             this.Controls.Add(this.menuStrip1);
             this.Controls.Add(this.menuStrip2);
+            this.DoubleBuffered = true;
             this.IsMdiContainer = true;
             this.MainMenuStrip = this.menuStrip1;
             this.Name = "FrmDemarrage";
-            this.Text = "Badoulès Boutique";
+            this.Text = "Badoules Boutique";
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
             this.menuStrip2.ResumeLayout(false);
