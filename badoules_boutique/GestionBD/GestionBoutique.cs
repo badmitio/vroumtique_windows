@@ -136,6 +136,117 @@ namespace GestionBD.MySQL
         #endregion
 
 
+        #region FACTORISATION pour les PROCEDURES STOCKEES et FONCTIONS STOCKEES
+
+        /// <summary>
+        /// Exécute une procédure stockée de CONSULTATION
+        /// </summary>
+        /// <param name="nomProcedure">Nom de la procédure stockée</param>
+        /// <param name="nomDataTable">Nom de la DataTable contenue dans le DataSet</param>
+        /// <param name="parametres">Paramètres de la procédure (aucun si elle n'en a pas)</param>
+        /// <returns>DataTable contenant les tuples renvoyés par la procédure</returns>
+        public static DataTable getTuplesProcedure(string nomProcedure, string nomDataTable, params MySqlParameter[] parametres)
+        {
+            using (MySqlCommand commande = new MySqlCommand(nomProcedure, maConnexion))
+            using (MySqlDataAdapter remplisseur = new MySqlDataAdapter(commande))
+            {
+                commande.CommandType = CommandType.StoredProcedure;
+                commande.Parameters.AddRange(parametres);
+
+                if (monJeuDeDonnees.Tables.Contains(nomDataTable))
+                    monJeuDeDonnees.Tables[nomDataTable].Clear();
+
+                remplisseur.Fill(monJeuDeDonnees, nomDataTable);
+                return monJeuDeDonnees.Tables[nomDataTable];
+            }
+        }
+
+        /// <summary>
+        /// Exécute une procédure stockée d'ACTION (INSERT, UPDATE, DELETE)
+        /// </summary>
+        /// <param name="nomProcedure">Nom de la procédure stockée</param>
+        /// <param name="parametres">Paramètres de la procédure</param>
+        public static void executerProcedureAction(string nomProcedure, params MySqlParameter[] parametres)
+        {
+            using (MySqlCommand commande = new MySqlCommand(nomProcedure, maConnexion))
+            {
+                commande.CommandType = CommandType.StoredProcedure;
+                commande.Parameters.AddRange(parametres);
+                commande.ExecuteNonQuery();
+            }
+        }
+
+        /// <summary>
+        /// Appelle une FONCTION STOCKEE qui renvoie un nombre
+        /// </summary>
+        /// <param name="appel">Requête d'appel, par exemple "SELECT maFonction(@id)"</param>
+        /// <param name="parametres">Paramètres de la fonction</param>
+        /// <returns>Valeur renvoyée par la fonction</returns>
+        public static double getResultatFonction(string appel, params MySqlParameter[] parametres)
+        {
+            using (MySqlCommand commande = new MySqlCommand(appel, maConnexion))
+            {
+                commande.Parameters.AddRange(parametres);
+                return Convert.ToDouble(commande.ExecuteScalar());
+            }
+        }
+
+        #endregion
+
+
+
+        #region FACTORISATION pour les REQUETES PARAMETREES
+
+        /// <summary>
+        /// Exécute un SELECT paramétré. Chaque appel renvoie une nouvelle DataTable :
+        /// deux listes du formulaire ne partagent ainsi jamais la même sélection.
+        /// </summary>
+        /// <param name="texteRequete">Texte de la requête SQL avec ses paramètres @nom</param>
+        /// <param name="parametres">Valeurs des paramètres</param>
+        public static DataTable getTuplesRequeteParametree(string texteRequete, params MySqlParameter[] parametres)
+        {
+            using (MySqlCommand commande = new MySqlCommand(texteRequete, maConnexion))
+            using (MySqlDataAdapter remplisseur = new MySqlDataAdapter(commande))
+            {
+                commande.Parameters.AddRange(parametres);
+                DataTable resultat = new DataTable();
+                remplisseur.Fill(resultat);
+                return resultat;
+            }
+        }
+
+        /// <summary>
+        /// Exécute une requête d'ACTION paramétrée
+        /// </summary>
+        /// <returns>Clé primaire générée par un INSERT (AUTO_INCREMENT)</returns>
+        public static long executerRequeteActionParametree(string texteRequete, params MySqlParameter[] parametres)
+        {
+            using (MySqlCommand commande = new MySqlCommand(texteRequete, maConnexion))
+            {
+                commande.Parameters.AddRange(parametres);
+                commande.ExecuteNonQuery();
+                return commande.LastInsertedId;
+            }
+        }
+
+        /// <summary>
+        /// Exécute une ou plusieurs requêtes d'action dans une TRANSACTION :
+        /// si l'une échoue, aucune n'est enregistrée
+        /// </summary>
+        public static void executerTransaction(string textesRequetes, params MySqlParameter[] parametres)
+        {
+            using (MySqlTransaction transaction = maConnexion.BeginTransaction())
+            using (MySqlCommand commande = new MySqlCommand(textesRequetes, maConnexion, transaction))
+            {
+                commande.Parameters.AddRange(parametres);
+                commande.ExecuteNonQuery();
+                transaction.Commit();
+            }
+        }
+
+        #endregion
+
+
 
         #region Autres méthodes utiles
         /// <summary>

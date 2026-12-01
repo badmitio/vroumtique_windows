@@ -8,9 +8,9 @@ namespace GestionBD.MySQL //Exemple de nom de namespace bien approprié pour ran
 {
     internal static class MysqlConfig
     {
-        public const string SERVEUR = "localhost";
-        public const string BASE = "badoules_boutique";//A adapter bien entendu...
-        public const string UTILISATEUR = "root";
-        public const string MOT_DE_PASSE = "";
+        public const string SERVEUR = "sio.btssio.net";
+        public const string BASE = "badoules1";//A adapter bien entendu...
+        public const string UTILISATEUR = "badoules";
+        public const string MOT_DE_PASSE = "repjc";
     }
 }

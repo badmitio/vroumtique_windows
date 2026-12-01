@@ -107,6 +107,7 @@
       <DependentUpon>FrmListeProduits.cs</DependentUpon>
     </Compile>
     <Compile Include="GestionInterface.cs" />
+    <Compile Include="PdfCommande.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="FrmAdmin.resx">

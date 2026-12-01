@@ -100,7 +100,7 @@ namespace badoules_boutique
                 GestionEcuries.ajouter(txtNom.Text, txtLogo.Text);
                 MessageBox.Show("Ecurie ajouté !", "Ajout", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 Recharger();
-                btnAjouter.Text = "+ Ajouter";
+                btnAjouter.Text = "+  Ajouter";
             }
             catch (Exception ex) { MessageBox.Show("Erreur : " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }

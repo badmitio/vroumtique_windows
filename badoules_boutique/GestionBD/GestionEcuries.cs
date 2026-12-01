@@ -1,5 +1,6 @@
 ﻿using GestionBD.MySQL;
 using Microsoft.Extensions.Logging;
+using MySqlConnector;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -13,7 +14,8 @@ namespace GestionBD.MySQL
     {
         public static DataTable getTuples()
         {
-            return GestionBoutique.getTuplesRequeteSelect("select * from ecurie", "getEcurie");
+            // Procédure stockée de consultation
+            return GestionBoutique.getTuplesProcedure("sp_ecurie_lister", "getEcurie");
         }
 
         /// <summary>
@@ -22,7 +24,9 @@ namespace GestionBD.MySQL
         /// <returns></returns>
         public static DataRow getTupleById(int idEcurie)
         {
-            return GestionBoutique.getTuplesRequeteSelect("select * from ecurie where id = " + idEcurie, "getEcurieById").Rows[0];
+            // Procédure stockée paramétrée de consultation
+            return GestionBoutique.getTuplesProcedure("sp_ecurie_trouver", "getEcurieById",
+                new MySqlParameter("p_id", idEcurie)).Rows[0];
         }
         /// <summary>
         /// Retourne la liste des Patronymes de Clients : id et NOM prenom)
@@ -54,7 +58,10 @@ namespace GestionBD.MySQL
         /// <param name="email">Email du client</param>
         public static void ajouter(string nom, string logo)
         {
-            GestionBoutique.executerRequeteAction("INSERT INTO ecurie (nom, logo) VALUES ('" + nom + "', '" + logo + "');");
+            // Procédure stockée paramétrée d'action
+            GestionBoutique.executerProcedureAction("sp_ecurie_ajouter",
+                new MySqlParameter("p_nom", nom),
+                new MySqlParameter("p_logo", logo));
         }
 
         /// <summary>
@@ -70,7 +77,10 @@ namespace GestionBD.MySQL
         /// <param name="email">Email du client à modifier</param>
         public static void modifier(int id, string nom, string logo)
         {
-            GestionBoutique.executerRequeteAction("UPDATE ecurie SET nom = '" + nom + "' , logo = '" + logo + "' WHERE id = " + id + ";");
+            GestionBoutique.executerProcedureAction("sp_ecurie_modifier",
+                new MySqlParameter("p_id", id),
+                new MySqlParameter("p_nom", nom),
+                new MySqlParameter("p_logo", logo));
         }
 
         /// <summary>
@@ -82,7 +92,8 @@ namespace GestionBD.MySQL
             // Remarque : Si l'on veut que la suppression supprime aussi les commandes et lignesCommandes associées
             // Il faut alors ajouter sur les clés étrangères "ON DELETE CASCADE"
 
-            GestionBoutique.executerRequeteAction("DELETE FROM ecurie WHERE id = " + id);
+            GestionBoutique.executerProcedureAction("sp_ecurie_supprimer",
+                new MySqlParameter("p_id", id));
         }
     }
 }
