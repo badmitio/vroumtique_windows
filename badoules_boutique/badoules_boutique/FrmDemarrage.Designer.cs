@@ -102,9 +102,12 @@
             // 
             // Ecurie
             // 
+            this.Ecurie.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.Ecurie.ForeColor = System.Drawing.Color.White;
             this.Ecurie.Name = "Ecurie";
-            this.Ecurie.Size = new System.Drawing.Size(57, 23);
-            this.Ecurie.Text = "Ecurie";
+            this.Ecurie.Padding = new System.Windows.Forms.Padding(10, 0, 10, 0);
+            this.Ecurie.Size = new System.Drawing.Size(101, 23);
+            this.Ecurie.Text = "🐎  Écuries";
             this.Ecurie.Click += new System.EventHandler(this.Ecurie_Click);
             // 
             // menuStrip2

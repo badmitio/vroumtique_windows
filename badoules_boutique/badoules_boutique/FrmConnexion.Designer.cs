@@ -69,7 +69,6 @@
             this.txtBoxLogin.BackColor = System.Drawing.Color.FromArgb(55, 55, 78);
             this.txtBoxLogin.ForeColor = System.Drawing.Color.White;
             this.txtBoxLogin.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtBoxLogin.Text = "Votre identifiant...";
             this.txtBoxLogin.Name = "txtBoxLogin";
             this.txtBoxLogin.TextChanged += new System.EventHandler(this.txtBoxLogin_TextChanged);
 
@@ -86,7 +85,6 @@
             this.txtBoxPasse.BackColor = System.Drawing.Color.FromArgb(55, 55, 78);
             this.txtBoxPasse.ForeColor = System.Drawing.Color.White;
             this.txtBoxPasse.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtBoxPasse.Text = "Votre mot de passe...";
             this.txtBoxPasse.Name = "txtBoxPasse";
             this.txtBoxPasse.TextChanged += new System.EventHandler(this.txtBoxPasse_TextChanged);
 

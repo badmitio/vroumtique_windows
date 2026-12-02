@@ -106,8 +106,15 @@
     <Compile Include="FrmListeProduits.Designer.cs">
       <DependentUpon>FrmListeProduits.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmGestionBase.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmGestionBase.Designer.cs">
+      <DependentUpon>FrmGestionBase.cs</DependentUpon>
+    </Compile>
     <Compile Include="GestionInterface.cs" />
     <Compile Include="PdfCommande.cs" />
+    <Compile Include="ThemePro.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="FrmAdmin.resx">

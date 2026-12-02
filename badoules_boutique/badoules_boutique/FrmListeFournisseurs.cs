@@ -1,154 +1,107 @@
 ﻿using GestionBD.MySQL;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
 namespace badoules_boutique
 {
-    public partial class FrmListeFournisseurs : Form
+    /// <summary>
+    /// Gestion des fournisseurs
+    /// </summary>
+    public partial class FrmListeFournisseurs : FrmGestionBase
     {
-        private ErrorProvider errorProvider = new ErrorProvider();
-
         public FrmListeFournisseurs()
         {
             InitializeComponent();
+            titre = "🏭 Fournisseurs";
+            nomElement = "fournisseur";
+            aideRecherche = "Rechercher (nom, ville, e-mail...)";
         }
 
-        private void FrmListeFournisseurs_Load(object sender, EventArgs e)
+        protected override DataTable chargerDonnees() => GestionFournisseur.getTuples();
+
+        protected override void configurerColonnes(DataGridView grille)
         {
-            GestionBoutique.seConnecter();
-
-            GestionInterface.coloriserDataGrid(dgvListeFournisseur);
-
-            dgvListeFournisseur.DataSource = GestionFournisseur.getTuples();
-
-            GestionInterface.remplirComboBox(cbFournisseur, GestionFournisseur.getNoms(), "Vision", "id");
-
-            cbFournisseur.Text = "";
+            ThemePro.masquerColonnes(grille, "id");
+            ThemePro.configurerColonne(grille, "nom", "Nom", 22);
+            ThemePro.configurerColonne(grille, "rue", "Rue", 26);
+            ThemePro.configurerColonne(grille, "codePostal", "CP", 10);
+            ThemePro.configurerColonne(grille, "ville", "Ville", 18);
+            ThemePro.configurerColonne(grille, "tel", "Téléphone", 16);
+            ThemePro.configurerColonne(grille, "email", "E-mail", 28);
         }
 
-        private void cbFournisseur_SelectedIndexChanged(object sender, EventArgs e)
+        protected override void remplirChamps(DataRow ligne)
         {
-            try
-            {
-                if (cbFournisseur.SelectedValue == null)
-                    return;
-                if (!(cbFournisseur.SelectedValue is int))
-                    return;
-                int idFournisseur = (int)cbFournisseur.SelectedValue;
-
-                DataRow leFournisseur = GestionFournisseur.getTupleById(idFournisseur);
-
-                txtNom.Text = leFournisseur[1].ToString();
-                txtRue.Text = leFournisseur[2].ToString();
-                txtCP.Text = leFournisseur[3].ToString();
-                txtVille.Text = leFournisseur[4].ToString();
-                txtTel.Text = leFournisseur[5].ToString();
-                txtEmail.Text = leFournisseur[6].ToString();
-
-                GestionInterface.selectionnerLigneDataGridViewDepuisCombo(cbFournisseur, dgvListeFournisseur);
-            }
-            catch (Exception) { }
+            txtNom.Text = ligne["nom"].ToString();
+            txtRue.Text = ligne["rue"].ToString();
+            txtCodePostal.Text = ligne["codePostal"].ToString().PadLeft(5, '0');
+            txtVille.Text = ligne["ville"].ToString();
+            txtTel.Text = ligne["tel"].ToString();
+            txtEmail.Text = ligne["email"].ToString();
         }
 
-        // ── RECHERCHE ──────────────────────────────────────────────────
-        private void txtRecherche_TextChanged(object sender, EventArgs e)
+        protected override void viderChamps()
         {
-            string r = txtRecherche.Text.Trim().ToLower();
-            DataTable tous = GestionFournisseur.getTuples();
-            if (string.IsNullOrEmpty(r)) { dgvListeFournisseur.DataSource = tous; return; }
-            DataTable filtre = tous.Clone();
-            foreach (DataRow row in tous.Rows)
-                if (row["nom"].ToString().ToLower().Contains(r) ||
-                    row["ville"].ToString().ToLower().Contains(r))
-                    filtre.ImportRow(row);
-            dgvListeFournisseur.DataSource = filtre;
+            txtNom.Clear();
+            txtRue.Clear();
+            txtCodePostal.Clear();
+            txtVille.Clear();
+            txtTel.Clear();
+            txtEmail.Clear();
         }
 
-        // ── VALIDATION ─────────────────────────────────────────────────
-        private bool ValiderSaisie()
+        protected override Control premierChamp() => txtNom;
+
+        protected override bool validerSaisie()
         {
-            bool ok = true;
-            errorProvider.Clear();
+            bool valide = true;
+
             if (!GestionInterface.isChaineValide(txtNom.Text))
-            { errorProvider.SetError(txtNom, "Nom invalide"); ok = false; }
-            if (!new Regex(@"^\d{5}$").IsMatch(txtCP.Text))
-            { errorProvider.SetError(txtCP, "Code postal : 5 chiffres"); ok = false; }
-            if (!new Regex(@"^[\d\s]{10,14}$").IsMatch(txtTel.Text))
-            { errorProvider.SetError(txtTel, "Téléphone invalide"); ok = false; }
-            if (!new Regex(@"^[^@\s]+@[^@\s]+\.[^@\s]+$").IsMatch(txtEmail.Text))
-            { errorProvider.SetError(txtEmail, "Email invalide"); ok = false; }
-            return ok;
+            {
+                errorProvider.SetError(txtNom, "Nom invalide");
+                valide = false;
+            }
+            if (string.IsNullOrWhiteSpace(txtRue.Text))
+            {
+                errorProvider.SetError(txtRue, "Rue obligatoire");
+                valide = false;
+            }
+            if (!Regex.IsMatch(txtCodePostal.Text, @"^\d{5}$"))
+            {
+                errorProvider.SetError(txtCodePostal, "Code postal : 5 chiffres");
+                valide = false;
+            }
+            if (string.IsNullOrWhiteSpace(txtVille.Text))
+            {
+                errorProvider.SetError(txtVille, "Ville obligatoire");
+                valide = false;
+            }
+            if (!Regex.IsMatch(txtTel.Text, @"^\d{10}$"))
+            {
+                errorProvider.SetError(txtTel, "Téléphone : 10 chiffres");
+                valide = false;
+            }
+            if (!Regex.IsMatch(txtEmail.Text, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+            {
+                errorProvider.SetError(txtEmail, "E-mail invalide");
+                valide = false;
+            }
+            return valide;
         }
 
-        private void Recharger()
+        protected override void ajouter()
         {
-            dgvListeFournisseur.DataSource = GestionFournisseur.getTuples();
-            GestionInterface.remplirComboBox(cbFournisseur, GestionFournisseur.getNoms(), "Nom", "id");
-            cbFournisseur.Text = "";
-            errorProvider.Clear();
+            GestionFournisseur.ajouter(txtNom.Text.Trim(), txtRue.Text.Trim(), txtCodePostal.Text,
+                txtVille.Text.Trim(), txtTel.Text, txtEmail.Text.Trim());
         }
 
-        // ── AJOUTER ────────────────────────────────────────────────────
-        private void btnAjouter_Click(object sender, EventArgs e)
+        protected override void modifier(int id)
         {
-            if (btnAjouter.Text == "+")
-            {
-                txtNom.Text = txtRue.Text = txtCP.Text = txtVille.Text = txtTel.Text = txtEmail.Text = "";
-                btnAjouter.Text = "Valider !";
-                return;
-            }
-            if (!ValiderSaisie()) return;
-            try
-            {
-                GestionFournisseur.ajouter(txtNom.Text, txtRue.Text, txtCP.Text, txtVille.Text, txtTel.Text, txtEmail.Text);
-                MessageBox.Show("Fournisseur ajouté !", "Ajout", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                Recharger();
-                btnAjouter.Text = "+";
-            }
-            catch (Exception ex) { MessageBox.Show("Erreur : " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            GestionFournisseur.modifier(id, txtNom.Text.Trim(), txtRue.Text.Trim(), txtCodePostal.Text,
+                txtVille.Text.Trim(), txtTel.Text, txtEmail.Text.Trim());
         }
 
-        // ── MODIFIER ───────────────────────────────────────────────────
-        private void btnModifier_Click(object sender, EventArgs e)
-        {
-            if (cbFournisseur.SelectedValue == null || !(cbFournisseur.SelectedValue is int))
-            { MessageBox.Show("Sélectionnez un fournisseur.", "Modifier", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
-            if (btnModifier.Text == "Modifier") { btnModifier.Text = "Valider modif"; return; }
-            if (!ValiderSaisie()) return;
-            try
-            {
-                int id = (int)cbFournisseur.SelectedValue;
-                GestionFournisseur.modifier(id, txtNom.Text, txtRue.Text, int.Parse(txtCP.Text), txtVille.Text, txtTel.Text, txtEmail.Text);
-                MessageBox.Show("Fournisseur modifié !", "Modification", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                Recharger();
-                btnModifier.Text = "Modifier";
-            }
-            catch (Exception ex) { MessageBox.Show("Erreur : " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error); }
-        }
-
-        // ── SUPPRIMER ──────────────────────────────────────────────────
-        private void btnSupprimer_Click(object sender, EventArgs e)
-        {
-            if (cbFournisseur.SelectedValue == null || !(cbFournisseur.SelectedValue is int))
-            { MessageBox.Show("Sélectionnez un fournisseur.", "Supprimer", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
-            int id = (int)cbFournisseur.SelectedValue;
-            if (MessageBox.Show("Supprimer « " + txtNom.Text + " » ?", "Confirmation",
-                MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
-            try
-            {
-                GestionFournisseur.supprimer(id);
-                MessageBox.Show("Fournisseur supprimé.", "Suppression", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                Recharger();
-            }
-            catch (Exception ex) { MessageBox.Show("Erreur : " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error); }
-        }
+        protected override void supprimer(int id) => GestionFournisseur.supprimer(id);
     }
 }

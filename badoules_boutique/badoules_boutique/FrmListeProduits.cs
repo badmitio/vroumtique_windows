@@ -1,91 +1,86 @@
 ﻿using GestionBD.MySQL;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Globalization;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
-
-
 namespace badoules_boutique
 {
-    public partial class FrmListeProduits : Form
+    /// <summary>
+    /// Gestion des produits, avec leur catégorie, leur fournisseur et leur écurie
+    /// </summary>
+    public partial class FrmListeProduits : FrmGestionBase
     {
-        private ErrorProvider errorProvider = new ErrorProvider();
         public FrmListeProduits()
         {
             InitializeComponent();
+            titre = "🛍 Produits";
+            nomElement = "produit";
+            aideRecherche = "Rechercher (nom, catégorie, écurie...)";
         }
 
-        private void FrmListeProduits_Load(object sender, EventArgs e)
+        protected override void preparerListes()
         {
-            GestionBoutique.seConnecter();
-
-            GestionInterface.coloriserDataGrid(dgvListeProduits);
-
-            dgvListeProduits.DataSource = GestionProduits.getTuplesProduits();
-
-            GestionInterface.remplirComboBox(cbProduits, GestionProduits.getVisualisation(), "visualisation", "id");
-
-            cbProduits.Text = "";
+            remplirListe(cbCategorie, ThemePro.avecAucun(GestionCategories.getTuples(), "libelle"), "libelle");
+            remplirListe(cbFournisseur, ThemePro.avecAucun(GestionFournisseur.getTuples(), "nom"), "nom");
+            remplirListe(cbEcurie, ThemePro.avecAucun(GestionEcuries.getTuples().Copy(), "nom"), "nom");
         }
 
-        private void cbProduits_SelectedIndexChanged(object sender, EventArgs e)
+        private static void remplirListe(ComboBox liste, DataTable table, string colonne)
         {
-            try
-            {
-                if (cbProduits.SelectedValue == null)
-                    return;
-                if (!(cbProduits.SelectedValue is int))
-                    return;
-                int idProduit = (int)cbProduits.SelectedValue;
-
-                DataRow leProduit = GestionProduits.getTupleById(idProduit);
-
-                txtNom.Text = leProduit[1].ToString();
-                txtDescription.Text = leProduit[2].ToString();
-                txtPrix.Text = leProduit[3].ToString();
-
-
-                GestionInterface.selectionnerLigneDataGridViewDepuisCombo(cbProduits, dgvListeProduits);
-            }
-            catch (Exception)
-            {
-
-            }
+            liste.DisplayMember = colonne;
+            liste.ValueMember = "id";
+            liste.DataSource = table;
         }
 
-        private void txtRecherche_TextChanged(object sender, EventArgs e)
+        protected override DataTable chargerDonnees() => GestionProduits.getTuples();
+
+        protected override void configurerColonnes(DataGridView grille)
         {
-            string recherche = txtRecherche.Text.Trim().ToLower();
-            DataTable tous = GestionProduits.getTuplesProduits();
-
-            if (string.IsNullOrEmpty(recherche))
-            {
-                dgvListeProduits.DataSource = tous;
-                return;
-            }
-
-            DataTable filtre = tous.Clone();
-            foreach (DataRow row in tous.Rows)
-            {
-                if (row["nom"].ToString().ToLower().Contains(recherche) ||
-                    row["description"].ToString().ToLower().Contains(recherche))
-                    filtre.ImportRow(row);
-            }
-            dgvListeProduits.DataSource = filtre;
+            ThemePro.masquerColonnes(grille, "id", "idCategorie", "idFournisseur", "idEcurie");
+            ThemePro.configurerColonne(grille, "nom", "Produit", 20);
+            ThemePro.configurerColonne(grille, "description", "Description", 28);
+            ThemePro.configurerColonne(grille, "prix", "Prix", 9, "0.00 €");
+            ThemePro.configurerColonne(grille, "categorie", "Catégorie", 11);
+            ThemePro.configurerColonne(grille, "fournisseur", "Fournisseur", 12);
+            ThemePro.configurerColonne(grille, "ecurie", "Écurie", 12);
+            ThemePro.configurerColonne(grille, "image", "Image", 16);
         }
 
-        // ── VALIDATION REGEX + ErrorProvider ──────────────────────────
-        private bool ValiderSaisie()
+        protected override string texteRecherche(DataRow ligne)
+        {
+            return ligne["nom"] + " " + ligne["description"] + " " + ligne["categorie"] + " " +
+                   ligne["fournisseur"] + " " + ligne["ecurie"];
+        }
+
+        protected override void remplirChamps(DataRow ligne)
+        {
+            txtNom.Text = ligne["nom"].ToString();
+            txtDescription.Text = ligne["description"].ToString();
+            txtPrix.Text = ligne["prix"] == DBNull.Value ? "" : Convert.ToDecimal(ligne["prix"]).ToString("0.00");
+            choisir(cbCategorie, ligne["idCategorie"]);
+            choisir(cbFournisseur, ligne["idFournisseur"]);
+            choisir(cbEcurie, ligne["idEcurie"]);
+            txtImage.Text = ligne["image"].ToString();
+        }
+
+        protected override void viderChamps()
+        {
+            txtNom.Clear();
+            txtDescription.Clear();
+            txtPrix.Clear();
+            choisir(cbCategorie, DBNull.Value);
+            choisir(cbFournisseur, DBNull.Value);
+            choisir(cbEcurie, DBNull.Value);
+            txtImage.Clear();
+        }
+
+        protected override Control premierChamp() => txtNom;
+
+        protected override bool validerSaisie()
         {
             bool valide = true;
-            errorProvider.Clear();
 
             if (!GestionInterface.isChaineValide(txtNom.Text))
             {
@@ -97,109 +92,50 @@ namespace badoules_boutique
                 errorProvider.SetError(txtDescription, "Description obligatoire");
                 valide = false;
             }
-            if (!new Regex(@"^\d+([,\.]\d{1,2})?$").IsMatch(txtPrix.Text))
+            if (!Regex.IsMatch(txtPrix.Text, @"^\d{1,4}([,\.]\d{1,2})?$") || lirePrix() <= 0)
             {
-                errorProvider.SetError(txtPrix, "Prix invalide (ex: 12,99)");
+                errorProvider.SetError(txtPrix, "Prix invalide (ex : 12,99)");
                 valide = false;
             }
-
             return valide;
         }
 
-        // ── BOUTON AJOUTER ─────────────────────────────────────────────
-        private void btnAjouter_Click(object sender, EventArgs e)
+        protected override void ajouter()
         {
-            if (btnAjouter.Text == "+")
-            {
-                txtNom.Text = txtDescription.Text = txtPrix.Text = "";
-                btnAjouter.Text = "Valider !";
-                return;
-            }
-
-            if (!ValiderSaisie()) return;
-
-            try
-            {
-                string prixMySQL = txtPrix.Text.Replace(",", ".");
-                int prix = (int)Math.Round(decimal.Parse(prixMySQL, System.Globalization.CultureInfo.InvariantCulture));
-                GestionProduits.ajouter(txtNom.Text, txtDescription.Text, prix, "", 1, 1);
-                MessageBox.Show("Produit ajouté !", "Ajout", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                dgvListeProduits.DataSource = GestionProduits.getTuplesProduits();
-                GestionInterface.remplirComboBox(cbProduits, GestionProduits.getVisualisation(), "visualisation", "id");
-                txtNom.Text = txtDescription.Text = txtPrix.Text = "";
-                btnAjouter.Text = "+";
-                errorProvider.Clear();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Erreur : " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            GestionProduits.ajouter(txtNom.Text.Trim(), txtDescription.Text.Trim(), lirePrix(),
+                txtImage.Text.Trim(), idOuNull(cbCategorie), idOuNull(cbFournisseur), idOuNull(cbEcurie));
         }
 
-        // ── BOUTON MODIFIER ────────────────────────────────────────────
-        private void btnModifier_Click(object sender, EventArgs e)
+        protected override void modifier(int id)
         {
-            if (cbProduits.SelectedValue == null || !(cbProduits.SelectedValue is int))
-            {
-                MessageBox.Show("Sélectionnez d'abord un produit.", "Modifier", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (btnModifier.Text == "Modifier")
-            {
-                btnModifier.Text = "Valider modif";
-                return;
-            }
-
-            if (!ValiderSaisie()) return;
-
-            try
-            {
-                int id = (int)cbProduits.SelectedValue;
-                txtPrix.Text = txtPrix.Text.Replace(".", ",");
-                string prixMySQL = txtPrix.Text.Replace(",", ".");
-                int prix = (int)Math.Round(decimal.Parse(prixMySQL, System.Globalization.CultureInfo.InvariantCulture));
-                GestionProduits.modifier(id, txtNom.Text, txtDescription.Text, prix, "", 1, 1);
-                MessageBox.Show("Produit modifié !", "Modification", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                dgvListeProduits.DataSource = GestionProduits.getTuplesProduits();
-                GestionInterface.remplirComboBox(cbProduits, GestionProduits.getVisualisation(), "visualisation", "id");
-                btnModifier.Text = "Modifier";
-                errorProvider.Clear();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Erreur : " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            GestionProduits.modifier(id, txtNom.Text.Trim(), txtDescription.Text.Trim(), lirePrix(),
+                txtImage.Text.Trim(), idOuNull(cbCategorie), idOuNull(cbFournisseur), idOuNull(cbEcurie));
         }
 
-        // ── BOUTON SUPPRIMER ───────────────────────────────────────────
-        private void btnSupprimer_Click(object sender, EventArgs e)
+        protected override void supprimer(int id) => GestionProduits.supprimer(id);
+
+        // ── Outils ──────────────────────────────────────────────────────
+
+        /// <summary>
+        /// Prix saisi avec une virgule ou un point : MySQL attend un nombre décimal, sans arrondi
+        /// </summary>
+        private decimal lirePrix()
         {
-            if (cbProduits.SelectedValue == null || !(cbProduits.SelectedValue is int))
-            {
-                MessageBox.Show("Sélectionnez d'abord un produit.", "Supprimer", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
+            return decimal.TryParse(txtPrix.Text.Replace(',', '.'), NumberStyles.Number,
+                CultureInfo.InvariantCulture, out decimal prix) ? prix : 0;
+        }
 
-            int id = (int)cbProduits.SelectedValue;
-            DialogResult confirm = MessageBox.Show(
-                "Supprimer le produit « " + txtNom.Text + " » ?",
-                "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+        private static void choisir(ComboBox liste, object id)
+        {
+            liste.SelectedValue = id == DBNull.Value ? 0 : Convert.ToInt32(id);
+            if (liste.SelectedIndex < 0 && liste.Items.Count > 0)
+                liste.SelectedIndex = 0;
+        }
 
-            if (confirm != DialogResult.Yes) return;
-
-            try
-            {
-                GestionProduits.supprimer(id);
-                MessageBox.Show("Produit supprimé.", "Suppression", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                dgvListeProduits.DataSource = GestionProduits.getTuplesProduits();
-                GestionInterface.remplirComboBox(cbProduits, GestionProduits.getVisualisation(), "visualisation", "id");
-                cbProduits.Text = "";
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Erreur : " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+        private static int? idOuNull(ComboBox liste)
+        {
+            int id = liste.SelectedValue == null ? 0 : Convert.ToInt32(liste.SelectedValue);
+            return id == 0 ? (int?)null : id;
         }
     }
 }

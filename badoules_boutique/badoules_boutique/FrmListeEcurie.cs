@@ -1,141 +1,68 @@
 ﻿using GestionBD.MySQL;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace badoules_boutique
 {
-    public partial class FrmListeEcurie : Form
+    /// <summary>
+    /// Gestion des écuries (les opérations passent par des procédures stockées)
+    /// </summary>
+    public partial class FrmListeEcurie : FrmGestionBase
     {
-        private ErrorProvider errorProvider = new ErrorProvider();
-
         public FrmListeEcurie()
         {
             InitializeComponent();
+            titre = "🐎 Écuries";
+            nomElement = "écurie";
+            titreNouveau = "Nouvelle écurie";
+            aideRecherche = "Rechercher une écurie...";
         }
 
-        private void FrmListeEcurie_Load(object sender, EventArgs e)
+        // La table renvoyée par la procédure est partagée : on travaille sur une copie
+        protected override DataTable chargerDonnees() => GestionEcuries.getTuples().Copy();
+
+        protected override void configurerColonnes(DataGridView grille)
         {
-            GestionBoutique.seConnecter();
-
-            GestionInterface.coloriserDataGrid(dgvListeEcuries);
-
-            dgvListeEcuries.DataSource = GestionEcuries.getTuples();
-
-            GestionInterface.remplirComboBox(cbEcuries, GestionEcuries.getvision(), "Vision", "id");
-
-            cbEcuries.Text = "";
+            ThemePro.masquerColonnes(grille, "id");
+            ThemePro.configurerColonne(grille, "nom", "Écurie", 35);
+            ThemePro.configurerColonne(grille, "logo", "Logo (adresse web)", 65);
         }
 
-        private void cbNom_SelectedIndexChanged(object sender, EventArgs e)
+        protected override void remplirChamps(DataRow ligne)
         {
-            try
-            {
-                if (cbEcuries.SelectedValue == null)
-                    return;
-                if (!(cbEcuries.SelectedValue is int))
-                    return;
-                int idEcurie = (int)cbEcuries.SelectedValue;
-
-                DataRow leEcurie = GestionEcuries.getTupleById(idEcurie);
-
-                txtNom.Text = leEcurie[1].ToString();
-                txtLogo.Text = leEcurie[2].ToString();
-
-                GestionInterface.selectionnerLigneDataGridViewDepuisCombo(cbEcuries, dgvListeEcuries);
-            }
-            catch (Exception) { }
+            txtNom.Text = ligne["nom"].ToString();
+            txtLogo.Text = ligne["logo"].ToString();
         }
 
-        private void txtRecherche_TextChanged(object sender, EventArgs e)
+        protected override void viderChamps()
         {
-            string r = txtRecherche.Text.Trim().ToLower();
-            DataTable tous = GestionEcuries.getTuples();
-            if (string.IsNullOrEmpty(r)) { dgvListeEcuries.DataSource = tous; return; }
-            DataTable filtre = tous.Clone();
-            foreach (DataRow row in tous.Rows)
-                if (row["nom"].ToString().ToLower().Contains(r) ||
-                    row["logo"].ToString().ToLower().Contains(r))
-                    filtre.ImportRow(row);
-            dgvListeEcuries.DataSource = filtre;
+            txtNom.Clear();
+            txtLogo.Clear();
         }
 
-        private bool ValiderSaisie()
+        protected override Control premierChamp() => txtNom;
+
+        protected override bool validerSaisie()
         {
-            bool ok = true;
-            errorProvider.Clear();
+            bool valide = true;
+
             if (!GestionInterface.isChaineValide(txtNom.Text))
-            { errorProvider.SetError(txtNom, "Nom invalide"); ok = false; }
-            if (!GestionInterface.isChaineValide(txtLogo.Text))
-            { errorProvider.SetError(txtLogo, "Lien logo invalide"); ok = false; }
-            return ok;
+            {
+                errorProvider.SetError(txtNom, "Nom invalide");
+                valide = false;
+            }
+            if (string.IsNullOrWhiteSpace(txtLogo.Text))
+            {
+                errorProvider.SetError(txtLogo, "Adresse du logo obligatoire");
+                valide = false;
+            }
+            return valide;
         }
 
-        private void Recharger()
-        {
-            dgvListeEcuries.DataSource = GestionEcuries.getTuples();
-            GestionInterface.remplirComboBox(cbEcuries, GestionEcuries.getvision(), "Vision", "id");
-            cbEcuries.Text = "";
-            errorProvider.Clear();
-        }
+        protected override void ajouter() => GestionEcuries.ajouter(txtNom.Text.Trim(), txtLogo.Text.Trim());
 
-        private void btnAjouter_Click(object sender, EventArgs e)
-        {
-            if (btnAjouter.Text == "+  Ajouter")
-            {
-                txtNom.Text = txtLogo.Text = "";
-                btnAjouter.Text = "Valider !";
-                return;
-            }
-            if (!ValiderSaisie()) return;
-            try
-            {
-                GestionEcuries.ajouter(txtNom.Text, txtLogo.Text);
-                MessageBox.Show("Ecurie ajouté !", "Ajout", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                Recharger();
-                btnAjouter.Text = "+  Ajouter";
-            }
-            catch (Exception ex) { MessageBox.Show("Erreur : " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error); }
-        }
+        protected override void modifier(int id) => GestionEcuries.modifier(id, txtNom.Text.Trim(), txtLogo.Text.Trim());
 
-        private void btnModifier_Click(object sender, EventArgs e)
-        {
-            if (cbEcuries.SelectedValue == null || !(cbEcuries.SelectedValue is int))
-            { MessageBox.Show("Sélectionnez une Ecurie.", "Modifier", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
-            if (btnModifier.Text == "Modifier") { btnModifier.Text = "Valider modif"; return; }
-            if (!ValiderSaisie()) return;
-            try
-            {
-                int id = (int)cbEcuries.SelectedValue;
-                GestionEcuries.modifier(id, txtNom.Text, txtLogo.Text);
-                MessageBox.Show("Ecurie modifié !", "Modification", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                Recharger();
-                btnModifier.Text = "Modifier";
-            }
-            catch (Exception ex) { MessageBox.Show("Erreur : " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error); }
-        }
-
-        private void btnSupprimer_Click(object sender, EventArgs e)
-        {
-            if (cbEcuries.SelectedValue == null || !(cbEcuries.SelectedValue is int))
-            { MessageBox.Show("Sélectionnez une Ecurie.", "Supprimer", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
-            int id = (int)cbEcuries.SelectedValue;
-            if (MessageBox.Show("Supprimer « " + txtNom.Text + " » ?", "Confirmation",
-                MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
-            try
-            {
-                GestionEcuries.supprimer(id);
-                MessageBox.Show("Ecurie supprimé.", "Suppression", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                Recharger();
-            }
-            catch (Exception ex) { MessageBox.Show("Erreur : " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error); }
-        }
+        protected override void supprimer(int id) => GestionEcuries.supprimer(id);
     }
 }

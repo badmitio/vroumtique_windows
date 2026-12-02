@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
+using static badoules_boutique.ThemePro;
 
 namespace badoules_boutique
 {
@@ -548,24 +549,6 @@ namespace badoules_boutique
             }
         }
 
-        private static void avertir(string message)
-        {
-            MessageBox.Show(message, "Commandes", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-        }
-
-        private static bool confirmer(string question)
-        {
-            return MessageBox.Show(question, "Confirmation", MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question) == DialogResult.Yes;
-        }
-
-        private static bool confirmerSuppression(string question)
-        {
-            // "Non" est le bouton par défaut pour éviter une suppression par erreur
-            return MessageBox.Show(question, "Suppression", MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
-        }
-
         private DataRow ligneCommande(int idCommande) => commandes.Select("id = " + idCommande)[0];
 
         private DataGridViewRow ligneProduit(int idProduit)
@@ -613,67 +596,11 @@ namespace badoules_boutique
             return index < 0 ? AUCUNE : Convert.ToInt32(((DataRowView)liste.Items[index])["id"]);
         }
 
-        private static bool contient(string texte, string recherche)
-        {
-            // Recherche sans tenir compte des majuscules ni des accents
-            return CultureInfo.CurrentCulture.CompareInfo.IndexOf(texte, recherche,
-                CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) >= 0;
-        }
-
         private static DateTime lireDate(string texte)
         {
             return DateTime.TryParse(texte, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime date)
                 ? date : DateTime.Today;
         }
 
-        private static string euros(object montant)
-        {
-            return Convert.ToDouble(montant).ToString("0.00") + " €";
-        }
-
-        private static void masquerColonnes(DataGridView grille, params string[] colonnes)
-        {
-            foreach (string colonne in colonnes)
-                grille.Columns[colonne].Visible = false;
-        }
-
-        private static void configurerColonne(DataGridView grille, string nom, string titre, int poids, string format = null)
-        {
-            DataGridViewColumn colonne = grille.Columns[nom];
-            colonne.HeaderText = titre;
-            colonne.FillWeight = poids;
-            if (format != null)
-                colonne.DefaultCellStyle.Format = format;
-        }
-
-        private static void styliserGrille(DataGridView grille)
-        {
-            Color fond = Color.FromArgb(30, 30, 45);
-
-            grille.ReadOnly = true;
-            grille.AllowUserToAddRows = false;
-            grille.AllowUserToDeleteRows = false;
-            grille.AllowUserToResizeRows = false;
-            grille.MultiSelect = false;
-            grille.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            grille.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            grille.RowHeadersVisible = false;
-            grille.BackgroundColor = fond;
-            grille.BorderStyle = BorderStyle.None;
-            grille.GridColor = Color.FromArgb(60, 60, 85);
-            grille.EnableHeadersVisualStyles = false;
-
-            grille.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(55, 55, 78);
-            grille.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            grille.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(55, 55, 78);
-            grille.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9, FontStyle.Bold);
-
-            grille.DefaultCellStyle.BackColor = Color.FromArgb(38, 38, 58);
-            grille.DefaultCellStyle.ForeColor = Color.White;
-            grille.DefaultCellStyle.SelectionBackColor = Color.FromArgb(178, 34, 34);
-            grille.DefaultCellStyle.SelectionForeColor = Color.White;
-            grille.DefaultCellStyle.Font = new Font("Segoe UI", 9);
-            grille.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(48, 48, 72);
-        }
     }
 }

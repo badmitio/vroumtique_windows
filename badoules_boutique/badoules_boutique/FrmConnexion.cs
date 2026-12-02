@@ -22,6 +22,11 @@ namespace badoules_boutique
         {
             btnConnexion.Enabled = false;
             txtBoxPasse.UseSystemPasswordChar = true;
+
+            ThemePro.placeholder(txtBoxLogin, "Votre identifiant");
+            ThemePro.placeholder(txtBoxPasse, "Votre mot de passe");
+            AcceptButton = btnConnexion;   // la touche Entrée valide la connexion
+            txtBoxLogin.Focus();
         }
         private void VerifierChamps()
         {

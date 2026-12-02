@@ -1,88 +1,96 @@
-﻿using GestionBD.MySQL;
+﻿using MySqlConnector;
 using System;
-using System.Collections.Generic;
 using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GestionBD.MySQL
 {
+    /// <summary>
+    /// Accès aux données de la table "produit" (requêtes paramétrées)
+    /// </summary>
     public class GestionProduits
     {
         /// <summary>
-        /// Retourne la liste de tous les clients
+        /// Retourne la liste des produits avec le nom de leur catégorie, fournisseur et écurie
         /// </summary>
-        /// <returns></returns>
-        public static DataTable getTuplesProduits()
+        public static DataTable getTuples()
         {
-            return GestionBoutique.getTuplesRequeteSelect("select * from produit", "getProduit");
+            return GestionBoutique.getTuplesRequeteParametree(
+                "SELECT p.id, p.nom, p.description, p.prix, p.image, " +
+                "       p.idCategorie, p.idFournisseur, p.idEcurie, " +
+                "       COALESCE(c.libelle, '') AS categorie, " +
+                "       COALESCE(f.nom, '') AS fournisseur, " +
+                "       COALESCE(e.nom, '') AS ecurie " +
+                "FROM produit p " +
+                "LEFT JOIN categorie c ON c.id = p.idCategorie " +
+                "LEFT JOIN fournisseur f ON f.id = p.idFournisseur " +
+                "LEFT JOIN ecurie e ON e.id = p.idEcurie " +
+                "ORDER BY p.nom");
         }
 
         /// <summary>
-        /// Retourne le client correspondant à l'id fourni
+        /// Retourne le nombre de produits
         /// </summary>
-        /// <returns></returns>
-        public static DataRow getTupleById(int idProduit)
-        {
-            return GestionBoutique.getTuplesRequeteSelect("select * from produit where id = " + idProduit, "getProduitById").Rows[0];
-        }
-        /// <summary>
-        /// Retourne la liste des Patronymes de Clients : id et NOM prenom)
-        /// </summary>
-        /// <returns></returns>
-        public static DataTable getVisualisation()
-        {
-            return GestionBoutique.getTuplesRequeteSelect("SELECT id, CONCAT(UPPER(nom),' ',description) AS visualisation FROM produit", "TousLesVisualisations");
-        }
-
-        /// <summary>
-        /// Retourne le nombre de clients
-        /// </summary>
-        /// <returns></returns>
         public static int getNbTuples()
         {
-            return Convert.ToInt16(GestionBoutique.getResultatRequeteScalaire("select count(*) from produit"));
+            return Convert.ToInt32(GestionBoutique.getResultatRequeteScalaire("select count(*) from produit"));
         }
 
         /// <summary>
-        /// Ajoute un client
+        /// Ajoute un produit
         /// </summary>
-        /// <param name="nom">Nom du client</param>
-        /// <param name="description">Prénom du client</param>
-        /// <param name="prix">Rue du client</param>
-        /// <param name="image">Code postal du client</param>
-        /// <param name="idCategorie">Ville du client</param>
-        /// <param name="idFournisseur">Téléphone du client</param>
-        public static void ajouter(string nom, string description, int prix, string image, int idCategorie, int idFournisseur)
+        /// <param name="prix">Prix avec ses centimes (décimal, sans arrondi)</param>
+        /// <param name="idCategorie">Catégorie, null si aucune</param>
+        /// <param name="idFournisseur">Fournisseur, null si aucun</param>
+        /// <param name="idEcurie">Écurie, null si aucune</param>
+        public static void ajouter(string nom, string description, decimal prix, string image,
+                                   int? idCategorie, int? idFournisseur, int? idEcurie)
         {
-            GestionBoutique.executerRequeteAction("INSERT INTO produit (nom, description, prix, image, idCategorie, idFournisseur) VALUES ('" + nom + "','" + description + "', '" + prix + "', '" + image + "' , '" + idCategorie + "', '" + idFournisseur + "')");
+            GestionBoutique.executerRequeteActionParametree(
+                "INSERT INTO produit (nom, description, prix, image, idCategorie, idFournisseur, idEcurie) " +
+                "VALUES (@nom, @description, @prix, @image, @idCategorie, @idFournisseur, @idEcurie)",
+                parametres(nom, description, prix, image, idCategorie, idFournisseur, idEcurie));
         }
 
         /// <summary>
-        /// Modifie les informations d'un client
+        /// Modifie un produit
         /// </summary>
-        /// <param name="nom">Nom du client</param>
-        /// <param name="description">Prénom du client</param>
-        /// <param name="prix">Rue du client</param>
-        /// <param name="image">Code postal du client</param>
-        /// <param name="idCategorie">Ville du client</param>
-        /// <param name="idFournisseur">Téléphone du client</param>
-        public static void modifier(int id, string nom, string description, int prix, string image, int idCategorie, int idFournisseur)
+        public static void modifier(int id, string nom, string description, decimal prix, string image,
+                                    int? idCategorie, int? idFournisseur, int? idEcurie)
         {
-            GestionBoutique.executerRequeteAction("UPDATE produit SET nom = '" + nom + "',description = '" + description + "',prix = '" + prix + "',image =" + image + ",idCategorie='" + idCategorie + "', idFournisseur = '" + idFournisseur + "' WHERE id = " + id);
+            MySqlParameter[] valeurs = parametres(nom, description, prix, image, idCategorie, idFournisseur, idEcurie);
+            Array.Resize(ref valeurs, valeurs.Length + 1);
+            valeurs[valeurs.Length - 1] = new MySqlParameter("@id", id);
+
+            GestionBoutique.executerRequeteActionParametree(
+                "UPDATE produit SET nom = @nom, description = @description, prix = @prix, image = @image, " +
+                "idCategorie = @idCategorie, idFournisseur = @idFournisseur, idEcurie = @idEcurie " +
+                "WHERE id = @id",
+                valeurs);
         }
 
         /// <summary>
-        /// Supprime un client
+        /// Supprime un produit (la clé étrangère refuse la suppression s'il figure dans une commande)
         /// </summary>
-        /// <param name="id">Identifiant du client à supprimer</param>
         public static void supprimer(int id)
         {
-            // Remarque : Si l'on veut que la suppression supprime aussi les commandes et lignesCommandes associées
-            // Il faut alors ajouter sur les clés étrangères "ON DELETE CASCADE"
+            GestionBoutique.executerRequeteActionParametree(
+                "DELETE FROM produit WHERE id = @id",
+                new MySqlParameter("@id", id));
+        }
 
-            GestionBoutique.executerRequeteAction("DELETE FROM produit WHERE id = " + id);
+        private static MySqlParameter[] parametres(string nom, string description, decimal prix, string image,
+                                                   int? idCategorie, int? idFournisseur, int? idEcurie)
+        {
+            return new[]
+            {
+                new MySqlParameter("@nom", nom),
+                new MySqlParameter("@description", description),
+                new MySqlParameter("@prix", prix),
+                new MySqlParameter("@image", image),
+                new MySqlParameter("@idCategorie", (object)idCategorie ?? DBNull.Value),
+                new MySqlParameter("@idFournisseur", (object)idFournisseur ?? DBNull.Value),
+                new MySqlParameter("@idEcurie", (object)idEcurie ?? DBNull.Value)
+            };
         }
     }
 }

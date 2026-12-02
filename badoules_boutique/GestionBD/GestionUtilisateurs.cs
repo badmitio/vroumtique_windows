@@ -1,3 +1,4 @@
+using MySqlConnector;
 using System;
 using System.Data;
 using System.Security.Cryptography;
@@ -5,6 +6,9 @@ using System.Text;
 
 namespace GestionBD.MySQL
 {
+    /// <summary>
+    /// Accès aux données de la table "utilisateur" (requêtes paramétrées)
+    /// </summary>
     public class GestionUtilisateurs
     {
         /// <summary>
@@ -34,25 +38,25 @@ namespace GestionBD.MySQL
         /// <returns>DataRow de l'utilisateur ou null</returns>
         public static DataRow seConnecter(string login, string motDePasse)
         {
-            string hash = hashSHA1(motDePasse);
-            string requete = "SELECT * FROM utilisateur WHERE login = '" + login + "' AND passe = '" + hash + "'";
-            DataTable dt = GestionBoutique.getTuplesRequeteSelect(requete, "ConnexionUtilisateur");
+            DataTable dt = GestionBoutique.getTuplesRequeteParametree(
+                "SELECT id, login, email, isAdmin FROM utilisateur WHERE login = @login AND passe = @passe",
+                new MySqlParameter("@login", login),
+                new MySqlParameter("@passe", hashSHA1(motDePasse)));
 
-            if (dt.Rows.Count == 1)
-                return dt.Rows[0];
-            else
-                return null;
+            return dt.Rows.Count == 1 ? dt.Rows[0] : null;
         }
+
         /// <summary>
         /// Inscrit un nouvel utilisateur (compte normal, isAdmin = 0).
         /// Lève une exception si le login ou l'email est déjà utilisé.
         /// </summary>
         public static void inscrire(string login, string motDePasse, string email)
         {
-            string hash = hashSHA1(motDePasse);
-            string requete = "INSERT INTO utilisateur (login, passe, email, isAdmin) VALUES ('"
-                + login + "', '" + hash + "', '" + email + "', 0)";
-            GestionBoutique.executerRequeteAction(requete);
+            GestionBoutique.executerRequeteActionParametree(
+                "INSERT INTO utilisateur (login, passe, email, isAdmin) VALUES (@login, @passe, @email, 0)",
+                new MySqlParameter("@login", login),
+                new MySqlParameter("@passe", hashSHA1(motDePasse)),
+                new MySqlParameter("@email", email));
         }
 
         /// <summary>
@@ -60,8 +64,8 @@ namespace GestionBD.MySQL
         /// </summary>
         public static DataTable getTuples()
         {
-            return GestionBoutique.getTuplesRequeteSelect(
-                "SELECT id, login, email, isAdmin FROM utilisateur", "getUtilisateurs");
+            return GestionBoutique.getTuplesRequeteParametree(
+                "SELECT id, login, email, isAdmin FROM utilisateur ORDER BY login");
         }
 
         /// <summary>
@@ -69,9 +73,10 @@ namespace GestionBD.MySQL
         /// </summary>
         public static void setAdmin(int id, bool isAdmin)
         {
-            string valeur = isAdmin ? "1" : "0";
-            GestionBoutique.executerRequeteAction(
-                "UPDATE utilisateur SET isAdmin = " + valeur + " WHERE id = " + id);
+            GestionBoutique.executerRequeteActionParametree(
+                "UPDATE utilisateur SET isAdmin = @isAdmin WHERE id = @id",
+                new MySqlParameter("@isAdmin", isAdmin ? 1 : 0),
+                new MySqlParameter("@id", id));
         }
     }
 }

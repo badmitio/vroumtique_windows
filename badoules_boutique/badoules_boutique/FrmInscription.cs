@@ -22,6 +22,11 @@ namespace badoules_boutique
         {
             btnInscrire.Enabled = false;
             txtPasse.UseSystemPasswordChar = true;
+
+            ThemePro.placeholder(txtLogin, "Choisissez un identifiant");
+            ThemePro.placeholder(txtPasse, "Choisissez un mot de passe");
+            ThemePro.placeholder(txtEmail, "votre.adresse@exemple.fr");
+            AcceptButton = btnInscrire;   // la touche Entrée valide l'inscription
         }
 
         // ── Vérification des champs ──────────────────────────

@@ -1,136 +1,55 @@
 ﻿using GestionBD.MySQL;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
 namespace badoules_boutique
 {
-    public partial class FrmListeCategories : Form
+    /// <summary>
+    /// Gestion des catégories de produits
+    /// </summary>
+    public partial class FrmListeCategories : FrmGestionBase
     {
-        private ErrorProvider errorProvider = new ErrorProvider();
-
         public FrmListeCategories()
         {
             InitializeComponent();
+            titre = "📂 Catégories";
+            nomElement = "catégorie";
+            titreNouveau = "Nouvelle catégorie";
+            aideRecherche = "Rechercher une catégorie...";
         }
 
-        private void FrmListeCategories_Load(object sender, EventArgs e)
+        protected override DataTable chargerDonnees() => GestionCategories.getTuples();
+
+        protected override void configurerColonnes(DataGridView grille)
         {
-            GestionBoutique.seConnecter();
-
-            GestionInterface.coloriserDataGrid(dgvListeCategories);
-
-            dgvListeCategories.DataSource = GestionCategories.getTuples();
-
-            GestionInterface.remplirComboBox(cbCategories, GestionCategories.getvision(), "Vision", "id");
-
-            cbCategories.Text = "";
+            ThemePro.masquerColonnes(grille, "id");
+            ThemePro.configurerColonne(grille, "libelle", "Libellé", 100);
         }
 
-        private void cbLibelle_SelectedIndexChanged(object sender, EventArgs e)
+        protected override string libelleLigne(DataRow ligne) => ligne["libelle"].ToString();
+
+        protected override void remplirChamps(DataRow ligne)
         {
-            try
-            {
-                if (cbCategories.SelectedValue == null)
-                    return;
-                if (!(cbCategories.SelectedValue is int))
-                    return;
-                int idCategorie = (int)cbCategories.SelectedValue;
-
-                DataRow leCategorie = GestionCategories.getTupleById(idCategorie);
-
-                txtLibelle.Text = leCategorie[1].ToString();
-
-                GestionInterface.selectionnerLigneDataGridViewDepuisCombo(cbCategories, dgvListeCategories);
-            }
-            catch (Exception) { }
+            txtLibelle.Text = ligne["libelle"].ToString();
         }
 
-        // ── RECHERCHE ──────────────────────────────────────────────────
-        private void txtRecherche_TextChanged(object sender, EventArgs e)
+        protected override void viderChamps() => txtLibelle.Clear();
+
+        protected override Control premierChamp() => txtLibelle;
+
+        protected override bool validerSaisie()
         {
-            string r = txtRecherche.Text.Trim().ToLower();
-            DataTable tous = GestionCategories.getTuples();
-            if (string.IsNullOrEmpty(r)) { dgvListeCategories.DataSource = tous; return; }
-            DataTable filtre = tous.Clone();
-            foreach (DataRow row in tous.Rows)
-                if (row["libelle"].ToString().ToLower().Contains(r))
-                    filtre.ImportRow(row);
-            dgvListeCategories.DataSource = filtre;
+            if (GestionInterface.isChaineValide(txtLibelle.Text))
+                return true;
+
+            errorProvider.SetError(txtLibelle, "Libellé invalide (au moins une lettre)");
+            return false;
         }
 
-        private void Recharger()
-        {
-            dgvListeCategories.DataSource = GestionCategories.getTuples();
-            GestionInterface.remplirComboBox(cbCategories, GestionCategories.getvision(), "Vision", "id");
-            cbCategories.Text = "";
-            errorProvider.Clear();
-        }
+        protected override void ajouter() => GestionCategories.ajouter(txtLibelle.Text.Trim());
 
-        // ── AJOUTER ────────────────────────────────────────────────────
-        private void btnAjouter_Click(object sender, EventArgs e)
-        {
-            if (btnAjouter.Text == "+")
-            {
-                txtLibelle.Text = "";
-                btnAjouter.Text = "Valider !";
-                return;
-            }
-            errorProvider.Clear();
-            if (!GestionInterface.isChaineValide(txtLibelle.Text))
-            { errorProvider.SetError(txtLibelle, "Libellé invalide"); return; }
-            try
-            {
-                GestionCategories.ajouter(txtLibelle.Text);
-                MessageBox.Show("Catégorie ajoutée !", "Ajout", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                Recharger();
-                btnAjouter.Text = "+";
-            }
-            catch (Exception ex) { MessageBox.Show("Erreur : " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error); }
-        }
+        protected override void modifier(int id) => GestionCategories.modifier(id, txtLibelle.Text.Trim());
 
-        // ── MODIFIER ───────────────────────────────────────────────────
-        private void btnModifier_Click(object sender, EventArgs e)
-        {
-            if (cbCategories.SelectedValue == null || !(cbCategories.SelectedValue is int))
-            { MessageBox.Show("Sélectionnez une catégorie.", "Modifier", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
-            if (btnModifier.Text == "Modifier") { btnModifier.Text = "Valider modif"; return; }
-            errorProvider.Clear();
-            if (!GestionInterface.isChaineValide(txtLibelle.Text))
-            { errorProvider.SetError(txtLibelle, "Libellé invalide"); return; }
-            try
-            {
-                int id = (int)cbCategories.SelectedValue;
-                GestionCategories.modifier(id, txtLibelle.Text);
-                MessageBox.Show("Catégorie modifiée !", "Modification", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                Recharger();
-                btnModifier.Text = "Modifier";
-            }
-            catch (Exception ex) { MessageBox.Show("Erreur : " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error); }
-        }
-
-        // ── SUPPRIMER ──────────────────────────────────────────────────
-        private void btnSupprimer_Click(object sender, EventArgs e)
-        {
-            if (cbCategories.SelectedValue == null || !(cbCategories.SelectedValue is int))
-            { MessageBox.Show("Sélectionnez une catégorie.", "Supprimer", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
-            int id = (int)cbCategories.SelectedValue;
-            if (MessageBox.Show("Supprimer « " + txtLibelle.Text + " » ?", "Confirmation",
-                MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
-            try
-            {
-                GestionCategories.supprimer(id);
-                MessageBox.Show("Catégorie supprimée.", "Suppression", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                Recharger();
-            }
-            catch (Exception ex) { MessageBox.Show("Erreur : " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error); }
-        }
+        protected override void supprimer(int id) => GestionCategories.supprimer(id);
     }
 }

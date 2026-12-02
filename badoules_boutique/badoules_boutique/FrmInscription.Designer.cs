@@ -89,7 +89,6 @@
             this.txtLogin.Name = "txtLogin";
             this.txtLogin.Size = new System.Drawing.Size(340, 25);
             this.txtLogin.TabIndex = 3;
-            this.txtLogin.Text = "Choisissez un identifiant...";
             this.txtLogin.TextChanged += new System.EventHandler(this.txtLogin_TextChanged);
             // 
             // lblPasse
@@ -113,7 +112,6 @@
             this.txtPasse.Name = "txtPasse";
             this.txtPasse.Size = new System.Drawing.Size(340, 25);
             this.txtPasse.TabIndex = 5;
-            this.txtPasse.Text = "Choisissez un mot de passe...";
             this.txtPasse.TextChanged += new System.EventHandler(this.txtPasse_TextChanged);
             // 
             // lblEmail
@@ -137,7 +135,6 @@
             this.txtEmail.Name = "txtEmail";
             this.txtEmail.Size = new System.Drawing.Size(340, 25);
             this.txtEmail.TabIndex = 7;
-            this.txtEmail.Text = "...@sio.net";
             this.txtEmail.TextChanged += new System.EventHandler(this.txtEmail_TextChanged);
             // 
             // btnInscrire
