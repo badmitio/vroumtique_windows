@@ -20,16 +20,44 @@ namespace badoules_boutique
 
         public void EstConnecter(bool estAdmin)
         {
-            // Toujours visibles après connexion (admin ou non)
-
-            // Réservé à l'admin uniquement
-            Client.Visible = estAdmin;
-            admin.Visible = estAdmin;
-
+            Session.ouvrir(estAdmin);
+            appliquerDroits();
         }
 
-        private void OuvrirFormulaire(Form frm)
+        /// <summary>
+        /// Affiche les menus selon la session : les employés ont accès à tout,
+        /// sauf aux clients (données personnelles) et aux droits, réservés à l'administrateur
+        /// </summary>
+        private void appliquerDroits()
         {
+            Client.Visible = Session.EstAdmin;
+            admin.Visible = Session.EstAdmin;
+            connexion.Visible = !Session.EstConnecte;
+            deconnexion.Visible = Session.EstConnecte;
+        }
+
+        private void deconnexion_Click(object sender, EventArgs e)
+        {
+            if (!ThemePro.confirmer("Voulez-vous vous déconnecter ?")) return;
+
+            // Aucune page ne doit rester ouverte avec les droits de la personne précédente
+            fermerPages();
+            Session.fermer();
+            appliquerDroits();
+        }
+
+        private void fermerPages()
+        {
+            foreach (Form page in MdiChildren)
+                page.Close();
+        }
+
+        /// <summary>
+        /// Ouvre une page après avoir fermé la précédente : une seule page à la fois
+        /// </summary>
+        public void OuvrirFormulaire(Form frm)
+        {
+            fermerPages();
             frm.MdiParent = this;
             frm.Show();
             // Forcer la position après Show() car MDI la réinitialise

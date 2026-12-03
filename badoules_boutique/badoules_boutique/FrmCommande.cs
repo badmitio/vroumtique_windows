@@ -74,12 +74,13 @@ namespace badoules_boutique
         // ══════════════════════════════════════════════════════════════
         private void chargerClients()
         {
-            clients = GestionCommandes.getClients();
+            // Données personnelles : les coordonnées ne sont lues que pour l'administrateur
+            clients = GestionCommandes.getClients(Session.EstAdmin);
 
             DataTable choix = clients.Copy();
             choix.Columns.Add("libelle", typeof(string));
             foreach (DataRow client in choix.Rows)
-                client["libelle"] = nomComplet(client) + " — " + client["ville"] + " (n°" + client["id"] + ")";
+                client["libelle"] = nomEtVille(client) + " (n°" + client["id"] + ")";
 
             cbClientCommande.DisplayMember = "libelle";
             cbClientCommande.ValueMember = "id";
@@ -101,7 +102,8 @@ namespace badoules_boutique
         }
 
         /// <summary>
-        /// Remplit la liste de gauche selon le texte recherché (nom, prénom, ville, téléphone ou email)
+        /// Remplit la liste de gauche selon le texte recherché
+        /// (nom et prénom ; l'administrateur peut aussi chercher par ville, téléphone ou email)
         /// </summary>
         private void remplirListeClients()
         {
@@ -118,8 +120,7 @@ namespace badoules_boutique
                 string texte = nomComplet(client) + " " + client["prenom"] + " " + client["nom"] + " " +
                                client["ville"] + " " + client["tel"] + " " + client["email"];
                 if (contient(texte, recherche))
-                    lstClients.Items.Add(new ElementClient(Convert.ToInt32(client["id"]),
-                        nomComplet(client) + " — " + client["ville"]));
+                    lstClients.Items.Add(new ElementClient(Convert.ToInt32(client["id"]), nomEtVille(client)));
             }
 
             selectionnerDansListeClients(idClientFiltre);
@@ -261,6 +262,12 @@ namespace badoules_boutique
             }
 
             DataRow client = clients.Select("id = " + idClientFiltre)[0];
+            if (!Session.EstAdmin)
+            {
+                lblInfoClient.Text = nomComplet(client) + "\n\nCoordonnées réservées\nà l'administrateur\n\n" + bilan;
+                return;
+            }
+
             lblInfoClient.Text = nomComplet(client) + "\n" +
                                  client["rue"] + "\n" +
                                  client["codePostal"] + " " + client["ville"] + "\n" +
@@ -566,6 +573,13 @@ namespace badoules_boutique
         private static string nomComplet(DataRow client)
         {
             return client["nom"].ToString().ToUpper() + " " + client["prenom"];
+        }
+
+        /// <summary>Nom du client, suivi de sa ville si on a le droit de la voir</summary>
+        private static string nomEtVille(DataRow client)
+        {
+            string ville = client["ville"].ToString();
+            return ville.Length == 0 ? nomComplet(client) : nomComplet(client) + " — " + ville;
         }
 
         /// <summary>

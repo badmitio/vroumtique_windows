@@ -7,7 +7,7 @@
       "RelativeMoniker": "D:0:0:{D75499E0-2710-487E-AAE9-A2BBABFA857A}|badoules_boutique\\badoules_boutique.csproj|solutionrelative:badoules_boutique\\frmadmin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{61E7FEA8-CC10-4373-8D88-1A02BC1D0A98}|GestionBD\\GestionBD.csproj|c:\\users\\mattia.badoules\\documents\\github\\testfinal\\badoules_boutique\\gestionbd\\mysqlconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{61E7FEA8-CC10-4373-8D88-1A02BC1D0A98}|GestionBD\\GestionBD.csproj|C:\\Users\\mattia.badoules\\Documents\\GitHub\\testfinal\\badoules_boutique\\gestionbd\\mysqlconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{61E7FEA8-CC10-4373-8D88-1A02BC1D0A98}|GestionBD\\GestionBD.csproj|solutionrelative:gestionbd\\mysqlconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -106,8 +106,7 @@
               "RelativeToolTip": "GestionBD\\MysqlConfig.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-03T13:32:53.34Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-03T13:32:53.34Z"
             },
             {
               "$type": "Document",
@@ -130,8 +129,7 @@
               "RelativeToolTip": "badoules_boutique\\FrmAdmin.cs",
               "ViewState": "AgIAADYAAAAAAAAAAAAwwHsAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-03T07:16:59.691Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-09-03T07:16:59.691Z"
             },
             {
               "$type": "Document",

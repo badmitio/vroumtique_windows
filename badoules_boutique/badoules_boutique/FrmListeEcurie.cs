@@ -1,4 +1,5 @@
 ﻿using GestionBD.MySQL;
+using System;
 using System.Data;
 using System.Windows.Forms;
 
@@ -30,8 +31,10 @@ namespace badoules_boutique
 
         protected override void remplirChamps(DataRow ligne)
         {
-            txtNom.Text = ligne["nom"].ToString();
-            txtLogo.Text = ligne["logo"].ToString();
+            // Relit l'écurie choisie avec la procédure stockée paramétrée de consultation
+            DataRow ecurie = GestionEcuries.getTupleById(Convert.ToInt32(ligne["id"]));
+            txtNom.Text = ecurie["nom"].ToString();
+            txtLogo.Text = ecurie["logo"].ToString();
         }
 
         protected override void viderChamps()

@@ -49,12 +49,18 @@ namespace GestionBD.MySQL
         }
 
         /// <summary>
-        /// Retourne les clients avec leurs coordonnées (sans mot de passe)
+        /// Retourne les clients proposés dans la page des commandes (sans mot de passe)
         /// </summary>
-        public static DataTable getClients()
+        /// <param name="avecCoordonnees">false : les coordonnées ne sont pas lues dans la base
+        /// (colonnes vides), seuls le nom et le prénom nécessaires aux commandes sont renvoyés</param>
+        public static DataTable getClients(bool avecCoordonnees)
         {
+            string coordonnees = avecCoordonnees
+                ? "rue, codePostal, ville, tel, email"
+                : "'' AS rue, '' AS codePostal, '' AS ville, '' AS tel, '' AS email";
+
             return GestionBoutique.getTuplesRequeteParametree(
-                "SELECT id, nom, prenom, rue, codePostal, ville, tel, email FROM client ORDER BY nom, prenom");
+                "SELECT id, nom, prenom, " + coordonnees + " FROM client ORDER BY nom, prenom");
         }
 
         /// <summary>

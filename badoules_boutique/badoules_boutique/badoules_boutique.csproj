@@ -114,6 +114,7 @@
     </Compile>
     <Compile Include="GestionInterface.cs" />
     <Compile Include="PdfCommande.cs" />
+    <Compile Include="Session.cs" />
     <Compile Include="ThemePro.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

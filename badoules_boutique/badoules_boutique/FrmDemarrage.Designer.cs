@@ -26,6 +26,7 @@
             this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.connexion = new System.Windows.Forms.ToolStripMenuItem();
             this.admin = new System.Windows.Forms.ToolStripMenuItem();
+            this.deconnexion = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.menuStrip2.SuspendLayout();
             this.SuspendLayout();
@@ -112,6 +113,8 @@
             // 
             // menuStrip2
             // 
+            // Largeur fixe : la zone des pages ne change pas quand « Connexion » devient « Déconnexion »
+            this.menuStrip2.AutoSize = false;
             this.menuStrip2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
             this.menuStrip2.Dock = System.Windows.Forms.DockStyle.Right;
             this.menuStrip2.Font = new System.Drawing.Font("Segoe UI", 10F);
@@ -119,7 +122,8 @@
             this.menuStrip2.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripMenuItem1,
             this.connexion,
-            this.admin});
+            this.admin,
+            this.deconnexion});
             this.menuStrip2.Location = new System.Drawing.Point(1165, 0);
             this.menuStrip2.Name = "menuStrip2";
             this.menuStrip2.Size = new System.Drawing.Size(119, 720);
@@ -148,7 +152,17 @@
             this.admin.Text = "⚙  Admin";
             this.admin.Visible = false;
             this.admin.Click += new System.EventHandler(this.admin_Click);
-            // 
+            //
+            // deconnexion
+            //
+            this.deconnexion.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.deconnexion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(160)))), ((int)(((byte)(80)))));
+            this.deconnexion.Name = "deconnexion";
+            this.deconnexion.Size = new System.Drawing.Size(106, 23);
+            this.deconnexion.Text = "🚪 Déconnexion";
+            this.deconnexion.Visible = false;
+            this.deconnexion.Click += new System.EventHandler(this.deconnexion_Click);
+            //
             // FrmDemarrage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -185,6 +199,7 @@
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem connexion;
         private System.Windows.Forms.ToolStripMenuItem admin;
+        private System.Windows.Forms.ToolStripMenuItem deconnexion;
         private System.Windows.Forms.ToolStripMenuItem Ecurie;
     }
 }

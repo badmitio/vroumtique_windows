@@ -95,10 +95,8 @@ namespace badoules_boutique
         private void btnInscrire_Click(object sender, EventArgs e)
         {
             GestionBoutique.seConnecter();
-            FrmInscription frmInscription = new FrmInscription();
-            frmInscription.Show();
-            this.Close();
-            
+            // La page d'inscription remplace la page de connexion dans la fenêtre principale
+            ((FrmDemarrage)this.MdiParent).OuvrirFormulaire(new FrmInscription());
         }
     }
 }

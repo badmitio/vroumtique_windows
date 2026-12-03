@@ -141,16 +141,22 @@ namespace badoules_boutique
             configurerColonnes(dgvListe);
 
             dgvListe.ClearSelection();
+            bool selectionVisible = false;
             foreach (DataGridViewRow ligne in dgvListe.Rows)
             {
                 if (Convert.ToInt32(ligne.Cells["id"].Value) == idSelection)
                 {
                     dgvListe.CurrentCell = ligne.Cells["id"].Visible ? ligne.Cells["id"] : ligne.Cells.Cast<DataGridViewCell>().First(c => c.Visible);
                     ligne.Selected = true;
+                    selectionVisible = true;
                     break;
                 }
             }
             chargement = false;
+
+            // La fiche ne doit jamais porter sur une ligne masquée par la recherche
+            if (idSelection != AUCUN && !selectionVisible)
+                passerEnAjout(false);
 
             lblTitre.Text = titre + " (" + (visibles.Rows.Count == donnees.Rows.Count
                 ? donnees.Rows.Count.ToString()
@@ -171,7 +177,7 @@ namespace badoules_boutique
             idSelection = Convert.ToInt32(ligne["id"]);
 
             errorProvider.Clear();
-            remplirChamps(ligne);
+            executer(() => remplirChamps(ligne));   // peut interroger la base (écuries)
             lblFiche.Text = "Modifier : " + libelleLigne(ligne);
             btnEnregistrer.Text = "💾 Enregistrer les modifications";
             btnEnregistrer.Enabled = true;
@@ -182,7 +188,8 @@ namespace badoules_boutique
         /// <summary>
         /// Prépare une fiche vide pour une nouvelle saisie
         /// </summary>
-        private void passerEnAjout()
+        /// <param name="donnerFocus">false pour laisser le curseur où il est (recherche en cours)</param>
+        private void passerEnAjout(bool donnerFocus = true)
         {
             idSelection = AUCUN;
 
@@ -193,10 +200,11 @@ namespace badoules_boutique
             errorProvider.Clear();
             viderChamps();
             lblFiche.Text = ajoutPossible ? (titreNouveau ?? "Nouveau " + nomElement) : "Sélectionnez un " + nomElement;
-            btnEnregistrer.Text = "💾 Ajouter";
+            btnEnregistrer.Text = ajoutPossible ? "💾 Ajouter" : "💾 Enregistrer les modifications";
             btnEnregistrer.Enabled = ajoutPossible;
             btnSupprimer.Enabled = false;
-            premierChamp()?.Focus();
+            if (donnerFocus)
+                premierChamp()?.Focus();
         }
 
         private void btnNouveau_Click(object sender, EventArgs e)
